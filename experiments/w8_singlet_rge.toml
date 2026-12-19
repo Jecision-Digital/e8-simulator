@@ -1,0 +1,5 @@
+# Wave 8 canonical v0.8 Playground template (kind = w8_singlet_rge)
+[experiment]
+kind = "w8_singlet_rge"
+name = "w8_singlet_rge"
+description = "v0.8-W1 two-loop SM + sigma + N_R RGE engine and 2026-12 LHC IR oracle"

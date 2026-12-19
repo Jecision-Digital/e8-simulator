@@ -1,0 +1,8 @@
+# 數值白名單（scripts/check_book_numbers.py）
+# 每行：一個字面數字，或 `re:<regex>`；`#` 之後為註解。
+# 只有無法從 results/*/tables.txt 或 Rust `pub const f64` 對到的數字才需要列在這裡。
+-3.48e-14   # C-1 Chebyshev 模長漂移（architecture_v1_4_0.md §…、V0_5_1_SPARSE_REVIEW.md；tables.txt 未列）
+2.59e-15    # A-8 磁單極波包反演（CHANGELOG；tables.txt 未列）
+1.14e-13    # 牆 3 靜態退化 (ΔV=0, φ=0) 對 cw3::fixed_point 之 max |ΔR_wall|（CHANGELOG v0.7-W4；tables.txt 未列）
+3.55e-14    # CH02 §2.5 浮點熵地板理論估算 10^-15×35.5（非 results 數字）
+0.02694  # ALPHA_E8_D6 SSOT (sim-core ssot_papers::ALPHA_E8_D6); no longer in refreshed tables

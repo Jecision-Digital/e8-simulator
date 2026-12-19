@@ -1,0 +1,5 @@
+# Wave 8 canonical v0.8 Playground template (kind = w8_sm_bsm_scan)
+[experiment]
+kind = "w8_sm_bsm_scan"
+name = "w8_sm_bsm_scan"
+description = "v0.8-W2 exact s-wave unitarity, 4D Sobol scan, 1-loop EWPO, survival corridors and FOPT benchmarks"

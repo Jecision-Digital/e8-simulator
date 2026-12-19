@@ -1,0 +1,5 @@
+# Wave 3 / B-6 canonical v0.6 Playground template (kind = w3_c1_window_probe)
+[experiment]
+kind = "w3_c1_window_probe"
+name = "w3_c1_window_probe"
+description = "B-6 C-1 window probe and stochastic acceptance DSI"

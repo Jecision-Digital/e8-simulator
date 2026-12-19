@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<VTKFile type="Collection" version="0.1" byte_order="LittleEndian">
+  <Collection>
+    <DataSet timestep="0" group="" part="0" file="m1_scatter_f00.vtu"/>
+    <DataSet timestep="10" group="" part="0" file="m1_scatter_f01.vtu"/>
+    <DataSet timestep="20" group="" part="0" file="m1_scatter_f02.vtu"/>
+    <DataSet timestep="30" group="" part="0" file="m1_scatter_f03.vtu"/>
+    <DataSet timestep="40" group="" part="0" file="m1_scatter_f04.vtu"/>
+  </Collection>
+</VTKFile>

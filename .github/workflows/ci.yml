@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-pure-rust:
+    name: Linux / pure Rust
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Format check
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Workspace tests
+        run: cargo test --release --workspace
+      - name: Static zero-dependency gate
+        run: bash scripts/check_zone_a_zero_dep.sh --static-only
+
+  macos-accelerate:
+    name: macOS / Accelerate
+    runs-on: macos-latest
+    env:
+      VECLIB_MAXIMUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Clippy with Accelerate
+        run: cargo clippy --workspace --all-targets --features sim-search/accel-accelerate -- -D warnings
+      - name: Differential audit
+        run: cargo test --release -p sim-search --features accel-accelerate --test differential_audit
+      - name: Numerical audit locks
+        run: cargo test --release -p sim-search --features accel-accelerate --test numerical_audit_locks
+      - name: CLI tests
+        run: cargo test --release -p sim-cli
+
+  lean4-audit:
+    name: Lean 4.36.0 anchors
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh             | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Lean anchor and axiom audit
+        run: bash scripts/check_lean_anchors.sh

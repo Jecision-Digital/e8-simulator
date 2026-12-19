@@ -1,0 +1,6 @@
+name = "e8_simulator"
+version = "0.1.0"
+defaultTargets = ["E8Simulator"]
+
+[[lean_lib]]
+name = "E8Simulator"

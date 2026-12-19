@@ -1,0 +1,22 @@
+target/
+.DS_Store
+.idea/
+.vscode/
+.dsh/
+.venv/
+.venv_viz/
+lean/.lake/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Build outputs and previews
+docs/book/book/
+docs/book/en/book/
+docs/monograph/en/build/
+docs/monograph/zh/build/
+docs/monograph/zh/preview/

@@ -1,0 +1,5 @@
+# Wave 10 canonical v0.9.2 Playground template (kind = w10_lefschetz_thimble)
+[experiment]
+kind = "w10_lefschetz_thimble"
+name = "w10_lefschetz_thimble"
+description = "v0.9.2 QG-4B true Lorentzian Picard-Lefschetz complex thimble integral (zero Wick rotation), cross-check against the 4D WDW equation and honest FLT tunneling-region instability audit"

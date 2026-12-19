@@ -1,0 +1,5 @@
+# Wave 2 / A-1 + A-7 canonical v0.6 Playground template (kind = w2_gauge_higgs)
+[experiment]
+kind = "w2_gauge_higgs"
+name = "w2_gauge_higgs"
+description = "A-1 U(1) Meissner, A-7 single-point dual-crystal portal"

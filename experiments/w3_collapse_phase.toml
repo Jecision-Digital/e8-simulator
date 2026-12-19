@@ -1,0 +1,5 @@
+# Wave 3 / B-2 canonical v0.6 Playground template (kind = w3_collapse_phase)
+[experiment]
+kind = "w3_collapse_phase"
+name = "w3_collapse_phase"
+description = "B-2 large-box virial, collapse line and Higgs rescue boundary (light set)"

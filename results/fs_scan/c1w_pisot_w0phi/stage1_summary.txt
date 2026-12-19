@@ -1,0 +1,7 @@
+spec = c1w_pisot_w0phi
+candidates = 2
+geometry_groups = 2
+hardstep_baseline_dsi_amp = 6.74093622217390998e-2
+kind	w0	sigma_w	dsi_amp	voronoi_div_err
+HardStep	1.29442719100000003e0	0.00000000000000000e0	6.74093622217390998e-2	5.827e-15
+HardStep	1.29442729100000009e0	0.00000000000000000e0	6.74093622217426108e-2	2.291e-15

@@ -1,0 +1,67 @@
+# v0.8-W3: direct LHC hh/ZZ + T=0 global EW vacuum + LZ overlay; 0D HT+Daisy vs 1L-Daisy; 1D O(3) bounce; 3D D6 vs Z3 DEC bubble walls
+# Units: masses/energies in GeV; cross sections in fb; sigma_SI in cm^2; S3/T and v/T dimensionless. No baryon asymmetry eta_B is claimed (wall velocity/transport left to v0.9+).
+
+=== TABLE 1: Direct LHC hh/ZZ, T=0 global EW vacuum and LZ dark-matter overlay (W2 benchmarks + W3 golden window + 95/65 GeV witnesses) ===
+| # | set | m_sigma | sin_theta | v_sigma | lam_hs | lam_s | direct_lhc_pass | sigma_hh_fb | limit_hh_fb | sigma_zz_fb | limit_zz_fb | global_ew_vac_ok | sigma_SI_cm2 | LZ_limit_cm2 | lz_pass | w2_all_green |
+| ---: | :--- | ---: | ---: | ---: | ---: | ---: | :--- | ---: | ---: | ---: | ---: | :--- | ---: | ---: | :--- | :--- |
+| 1 | W2 | 500.0000 | +0.220000 | 814.2099 | 0.125436 | 0.1800 | false | 5.5952e1 | 25.00 | 4.9135e1 | 50.00 | true | 2.2194e-45 | 2.0000e-46 | false | true |
+| 2 | W2 | 500.0000 | -0.225000 | 813.3199 | -0.128276 | 0.1800 | false | 4.7106e1 | 25.00 | 5.4820e1 | 50.00 | true | 2.3210e-45 | 2.0000e-46 | false | true |
+| 3 | W2 | 500.0000 | +0.227500 | 1090.5757 | 0.096670 | 0.1000 | false | 5.8232e1 | 25.00 | 5.3023e1 | 50.00 | true | 1.3182e-45 | 2.0000e-46 | false | true |
+| 4 | W2 | 750.0000 | +0.147500 | 1236.7101 | 0.130997 | 0.1800 | true | 3.2527e0 | 12.00 | 3.4844e0 | 15.00 | true | 1.0771e-45 | 5.7045e-46 | false | true |
+| 5 | W2 | 1000.0000 | +0.110000 | 1656.7114 | 0.131916 | 0.1800 | true | 4.0353e-1 | 7.00 | 5.0572e-1 | 10.00 | true | 6.1481e-46 | 1.2000e-45 | true | true |
+| 6 | W2 | 1000.0000 | -0.112500 | 1656.2523 | -0.134913 | 0.1800 | true | 3.9990e-1 | 7.00 | 5.3628e-1 | 10.00 | true | 6.4306e-46 | 1.2000e-45 | true | true |
+| 7 | W2 | 1500.0000 | +0.075000 | 2493.0079 | 0.136116 | 0.1800 | true | 6.9199e-2 | 3.50 | 9.1222e-2 | 4.00 | true | 2.9111e-46 | 3.3895e-45 | true | true |
+| 8 | W2 | 200.0000 | +0.000000 | 0.0000 | 0.296000 | 0.0500 | true | 0.0000e0 | 80.00 | 0.0000e0 | 100.00 | true | 7.6809e-44 | 3.0000e-47 | false | true |
+| 9 | W2 | 300.0000 | +0.000000 | 0.0000 | 0.296000 | 0.0500 | true | 0.0000e0 | 55.00 | 0.0000e0 | 75.00 | true | 3.4244e-44 | 6.9456e-47 | false | true |
+| 10 | W2 | 350.0000 | +0.000000 | 0.0000 | 0.296000 | 0.0500 | true | 0.0000e0 | 45.11 | 0.0000e0 | 66.55 | true | 2.5181e-44 | 9.5569e-47 | false | true |
+| 11 | golden | 116.0000 | +0.000000 | 0.0000 | 0.296000 | 0.0500 | true | 0.0000e0 | 100.00 | 0.0000e0 | 120.00 | true | 2.2679e-43 | 1.2652e-47 | false | true |
+| 12 | golden | 118.0000 | +0.000000 | 0.0000 | 0.296000 | 0.0500 | true | 0.0000e0 | 100.00 | 0.0000e0 | 120.00 | true | 2.1923e-43 | 1.3000e-47 | false | true |
+| 13 | golden | 120.0000 | +0.000000 | 0.0000 | 0.296000 | 0.0500 | true | 0.0000e0 | 100.00 | 0.0000e0 | 120.00 | true | 2.1204e-43 | 1.3351e-47 | false | true |
+| 14 | golden | 122.0000 | +0.000000 | 0.0000 | 0.296000 | 0.0500 | true | 0.0000e0 | 100.00 | 0.0000e0 | 120.00 | true | 2.0519e-43 | 1.3705e-47 | false | true |
+| 15 | golden | 125.0000 | +0.000000 | 0.0000 | 0.296000 | 0.0500 | true | 0.0000e0 | 100.00 | 0.0000e0 | 120.00 | true | 1.9553e-43 | 1.4243e-47 | false | true |
+| 16 | golden | 130.0000 | +0.000000 | 0.0000 | 0.296000 | 0.0500 | true | 0.0000e0 | 100.00 | 0.0000e0 | 120.00 | true | 1.8089e-43 | 1.5156e-47 | false | true |
+| 17 | 95-broken | 95.0000 | +0.220000 | 161.1226 | -0.017926 | 0.1800 | true | 0.0000e0 | 100.00 | 8.5184e0 | 120.00 | true | 1.2358e-45 | 8.8613e-48 | false | false |
+| 18 | 95-Z2 | 95.0000 | +0.000000 | 0.0000 | 0.296000 | 0.0500 | true | 0.0000e0 | 100.00 | 0.0000e0 | 120.00 | false | 3.3694e-43 | 8.8613e-48 | false | true |
+| 19 | 65-Z2 | 65.0000 | +0.000000 | 0.0000 | 0.296000 | 0.0500 | true | 0.0000e0 | 100.00 | 0.0000e0 | 120.00 | false | 7.1328e-43 | 3.6229e-48 | false | true |
+# 500 GeV mixed points are excluded by the direct hh resonance; 750-1500 GeV mixed points pass direct LHC.
+# 95 GeV Z2-conserving has w2_all_green=true in W2, but is excluded by the exact T=0 global EW vacuum condition (requires m_sigma > 114.34 GeV); 95 GeV broken is already excluded by W2 EWPO/IR.
+# LZ sigma_SI uses the Z2-conserving full-DM reference formula with the listed lambda_hs; mixed rows are diagnostics only.
+
+=== TABLE 2: 0D high-T+Daisy phase transition scan vs full 1-loop Arnold-Espinosa Daisy ===
+| label | m_sigma | lam_s | lam_hs | T_c [GeV] | v_c [GeV] | v_c/T_c (HT+Daisy) | strong_fopt | v_c/T_c (1L-Daisy) | status |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: | :--- |
+| broken 750 GeV | 750 | 0.18 | 0.131 | n/a | 0.000 | 0.0000 | false | 0.0000 | NO_STRONG_FOPT |
+| broken 1000 GeV | 1000 | 0.18 | 0.132 | n/a | 0.000 | 0.0000 | false | 0.0000 | NO_STRONG_FOPT |
+| golden 116 GeV | 116 | 0.05 | 0.296 | 64.081 | 226.446 | 3.5337 | true | 0.0000 | STRONG_FOPT |
+| golden 118 GeV | 118 | 0.05 | 0.296 | 88.683 | 201.273 | 2.2696 | true | 3.7288 | STRONG_FOPT |
+| golden 120 GeV | 120 | 0.05 | 0.296 | 106.951 | 172.322 | 1.6112 | true | 2.3398 | STRONG_FOPT |
+| golden 122 GeV | 122 | 0.05 | 0.296 | 121.940 | 137.140 | 1.1247 | true | 1.8398 | STRONG_FOPT |
+| golden 125 GeV | 125 | 0.05 | 0.296 | 139.594 | 49.973 | 0.3580 | false | 1.4740 | NO_STRONG_FOPT |
+| golden 130 GeV | 130 | 0.05 | 0.296 | n/a | 0.000 | 0.0000 | false | 0.0000 | NO_STRONG_FOPT |
+# Broken-branch 750/1000 GeV have lambda_hs^2 < lambda_h lambda_s (no tree-level two-minimum degenerate T_c): NO_STRONG_FOPT.
+# m_sigma=130 GeV is above the s-axis local-minimum existence window near T_h (no two-step degeneracy): NO_STRONG_FOPT. m_sigma=125 GeV has a weak two-step transition with v_c/T_c<1.
+# m_sigma=116 GeV 1L-Daisy scan finds the 1-loop s-vacuum lower than the EW vacuum (no 1-loop EW transition root): reported as 0.0 (HT+Daisy gives v_c/T_c=3.53).
+
+=== TABLE 3: 1D two-field O(3) radial bounce, Derrick virial, nucleation T_n and LISA diagnostics ===
+| m_sigma | T_n [GeV] | v_n/T_n | S3(T_n)/T_n | Derrick T_kin/(-3U_pot) | alpha_b | alpha_GW | beta/H_n | note |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| 116 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | no S3/T=140 root |
+| 118 | n/a | n/a | 10867.2715 (T_ref=62.08) | 1.00014 | -0.3500 | n/a | n/a | no S3/T=140 root; bounce reference shown |
+| 120 | n/a | n/a | 2572.0548 (T_ref=74.87) | 1.00053 | -0.3338 | n/a | n/a | no S3/T=140 root; bounce reference shown |
+| 122 | n/a | n/a | 739.2012 (T_ref=85.36) | 1.00010 | -0.3311 | n/a | n/a | no S3/T=140 root; bounce reference shown |
+| 125 | 136.8893 | 0.5414 | 140.0000 | 1.00022 | -0.3500 | 0.002460 | 9935.45 | thermal nucleation root S3/T=140 |
+| 130 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | no two-step degenerate T_c / no bounce |
+# m_sigma=125 GeV is the only golden-window point whose bounce action crosses S3(T_n)/T_n=140.0 on the high-T branch; the other strong points have S3/T_min > 140 (strong supercooling).
+# alpha_GW uses g_*=107.75 and alpha_GW = (DeltaV - T dDeltaV/dT)/(pi^2 g_* T^4/30); beta/H_n = T_n d(S3/T)/dT evaluated at T_n.
+
+=== TABLE 4: 3D volume-constrained DEC critical bubble wall audit (m_sigma=122 GeV, T_ref=40 GeV, R_lat=3.2) ===
+| mesh | V | S3_DEC/T_n | rel_to_1d | tangential grad_res | mu_Q | Q_init | R_eff | cv_5fold | cv_3fold | cv_2fold | cv_all | mean_5fold | mean_3fold | mean_2fold | vtu |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| D6 | 1727 | 405.9378 | -0.6272 | 9.880e-8 | -1.5590e-1 | 4.279959e3 | 3.6325 | 2.528e-16 | 7.270e-2 | 5.303e-2 | 7.760e-2 | 14.1968 | 14.3409 | 14.4639 | results/vtu/w8_fopt_bubble_d6.vtu |
+| D6_shift | 1723 | 514.8743 | -0.5271 | 9.990e-8 | -1.1144e-1 | 4.224614e3 | 3.4452 | 6.469e-2 | 1.090e-1 | 1.004e-1 | 1.292e-1 | 15.2343 | 15.4125 | 15.3968 | n/a |
+| Z3 | 1791 | 599.6443 | -0.4493 | 9.595e-8 | -1.0903e-1 | 4.182570e3 | 3.4433 | 8.167e-3 | 1.603e-2 | 1.839e-2 | 7.935e-2 | 13.9282 | 13.9749 | 13.9630 | n/a |
+# Reference point m_sigma=122 GeV has no S3/T=140 thermal nucleation root (S3/T_min~720); T_ref=40 GeV is chosen for lattice wall resolution delta_lat~2.0 at R_lat=3.2.
+# rel_to_1d compares 3D DEC action to the path-restricted 1D bounce S3_1D/T=1088.9; the free two-field 1D O(3) continuum bounce (fixed-Q relaxation, mu_Q=0; Q*=0.608057 Q0) gives S3/T=770.33 (n=400; n=800: 770.65), see results/w8_3_d6_fopt/diagnostics.txt.
+# Volume constraint is active: mu_Q<0 for all three meshes; Q_init differs only 2.3% between D6 and Z3, so the 47.7% D6-vs-Z3 spread comes from constraint bias plus coarse-mesh discretization, not from Q_init.
+# cv_5fold on D6 (c_perp=0) is a single-orbit I_h symmetry self-check (2.528e-16); true cross-orbit CV over 62 directions gives D6 cv_all=7.760e-2 vs Z3 cv_all=7.935e-2 (comparable); D6_shift (c_perp=[0.17,-0.23,0.31]) gives cv_all=1.292e-1.
+# h_field and s_field in the .vtu are dimensionless h/T and s/T; wall_energy_density is the local DEC gradient energy density.

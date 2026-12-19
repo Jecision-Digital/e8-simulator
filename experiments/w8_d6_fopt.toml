@@ -1,0 +1,5 @@
+# Wave 8 canonical v0.8 Playground template (kind = w8_d6_fopt)
+[experiment]
+kind = "w8_d6_fopt"
+name = "w8_d6_fopt"
+description = "v0.8-W3 D6 two-field strongly first-order EW phase transition: 0D Daisy potential to 1D bounce and 3D bubble wall"

@@ -1,0 +1,5 @@
+# Wave 1 / A-6 + A-8 + B-7 canonical v0.6 Playground template (kind = w1_zeeman)
+[experiment]
+kind = "w1_zeeman"
+name = "w1_zeeman"
+description = "A-6 D6 Zeeman 5-line equidistance, A-8 monopole wavepacket reversal, B-7 conjugate flow"

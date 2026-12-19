@@ -1,0 +1,10 @@
+# G-1/G-2 canonical suite template（kind = g2）
+[experiment]
+kind = "g2"
+name = "g1_g2_tidal"
+description = "G-1 metric ruler + G-2 tidal d-wave probe (canonical)"
+
+[g2]
+r_cut = 8.2
+epsilons = [0.0, 1.0e-6, 1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2]
+include_g1_summary = true

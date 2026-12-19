@@ -1,0 +1,5 @@
+# Wave 7 canonical v0.7 Playground template (kind = w7_regge_hmc)
+[experiment]
+kind = "w7_regge_hmc"
+name = "w7_regge_hmc"
+description = "v0.7-W2 Regge HMC ensemble: 5-cell GHP vs R^2, Hessian stability and Schwinger-Dyson"

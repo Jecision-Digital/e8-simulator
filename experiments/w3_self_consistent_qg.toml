@@ -1,0 +1,5 @@
+# Wave 3 / B-3 canonical v0.6 Playground template (kind = w3_self_consistent_qg)
+[experiment]
+kind = "w3_self_consistent_qg"
+name = "w3_self_consistent_qg"
+description = "B-3 bidirectional self-consistent gravity/Higgs and Gaussian modular first law"

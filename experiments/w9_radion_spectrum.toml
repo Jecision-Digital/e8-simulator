@@ -1,0 +1,5 @@
+# Wave 9 canonical v0.9 Playground template (kind = w9_radion_spectrum)
+[experiment]
+kind = "w9_radion_spectrum"
+name = "w9_radion_spectrum"
+description = "v0.9-W1 radion trace-anomaly spectrum knife: conformal radion-Higgs mixing, 1-loop QCD/QED trace anomalies and 2026 LHC 125 GeV + heavy-resonance bounds"

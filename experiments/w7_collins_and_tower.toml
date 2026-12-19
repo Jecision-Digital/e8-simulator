@@ -1,0 +1,5 @@
+# Wave 7 canonical v0.7 Playground template (kind = w7_collins_and_tower)
+[experiment]
+kind = "w7_collins_and_tower"
+name = "w7_collins_and_tower"
+description = "v0.7-W4 dynamic double-wall tower RGE and one-loop Collins on dynamic Regge ensembles"

@@ -1,0 +1,31 @@
+{
+  "schema": "e8bench/v1",
+  "suites": [
+    {
+      "kind": "c2",
+      "limit_seconds": 120,
+      "wall_seconds": 0.191
+    },
+    {
+      "kind": "c3",
+      "limit_seconds": 300,
+      "wall_seconds": 0.038
+    },
+    {
+      "kind": "m1",
+      "limit_seconds": 600,
+      "wall_seconds": 0.127
+    },
+    {
+      "kind": "g2",
+      "limit_seconds": 600,
+      "wall_seconds": 0.336
+    },
+    {
+      "kind": "g3",
+      "limit_seconds": 900,
+      "wall_seconds": 1.076
+    }
+  ],
+  "threads": 1
+}

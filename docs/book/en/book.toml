@@ -1,0 +1,11 @@
+[book]
+title = "Regulators, Wavefunctions, and the Geometric-Frequency Universe"
+authors = ["e8-simulator"]
+language = "en"
+src = "src"
+
+[preprocessor.katex]
+after = ["links"]
+
+[output.html.search]
+enable = true

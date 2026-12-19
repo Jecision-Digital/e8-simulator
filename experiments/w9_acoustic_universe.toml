@@ -1,0 +1,5 @@
+# Wave 9 canonical v0.9 Playground template (kind = w9_acoustic_universe)
+[experiment]
+kind = "w9_acoustic_universe"
+name = "w9_acoustic_universe"
+description = "v0.9-W2 geometric-frequency acoustic universe: spectral-dimension flow d_s(Lambda) with the D6 ultraviolet cutoff and the 3D D6 double-wall Gaussian filter hierarchy"

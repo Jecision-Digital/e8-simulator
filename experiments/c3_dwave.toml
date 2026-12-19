@@ -1,0 +1,13 @@
+# C-3/C-3b canonical suite template（kind = c3）
+[experiment]
+kind = "c3"
+name = "c3_dwave"
+description = "C-3: d/f-wave I_h vs O_h splitting (canonical)"
+
+[c3]
+potentials = ["ho4"]
+r_cuts = [7.5, 8.2, 9.0]
+phason_r_cut = 7.5
+n_phason = 16
+scale_factors = [1.0, 2.0]
+include_f_wave = true

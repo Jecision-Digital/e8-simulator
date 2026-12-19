@@ -1,0 +1,12 @@
+# M-1 canonical suite template（kind = m1）
+[experiment]
+kind = "m1"
+name = "m1_monopole"
+description = "M-1: Dirac monopole on D6 quasicrystal (canonical)"
+
+[m1]
+r_cuts = [7.5]
+charges = [1.0, 2.0, 5.0, 0.5]
+n_north = [0.17, 0.29, 0.94]
+n_north_alt = [-0.61, 0.53, -0.59]
+tower_levels = 16

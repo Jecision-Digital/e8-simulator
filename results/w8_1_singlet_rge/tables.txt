@@ -1,0 +1,121 @@
+# v0.8-W1: SM + real scalar singlet sigma + right-handed neutrino N_R two-loop RGE and 2026-12 LHC IR oracle
+# Units: masses/energy scales in GeV; lambda_hs = lambda_(h sigma); Convention I potential V4 = lam_h |H|^4 + lam_hs |H|^2 sigma^2 + (1/4) lam_s sigma^4.
+# Start scale mu0 = m_t^pole with Buttazzo et al. arXiv:1307.3536 Eq. (20)-(25) MS-bar matching; RK4 default dt=0.01.
+=== TABLE 1: pure SM two-loop benchmark + m_t / alpha_s error band + gauge non-unification ===
+| m_t | alpha_s | lam_mt | yt_mt | mu_inst_GeV | lam_min | lam_Island1 | lam_Island2 | a1_inv_GUT | a2_inv_GUT | a3_inv_GUT | gap_to_UV_min |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 172.57 | 0.1180 | 0.125988 | 0.932859 | 2.684523e10 | -0.011567 | -0.011542 | -0.011502 | 37.8116 | 45.6661 | 44.9883 | -0.466779 |
+| 172.28 | 0.1180 | 0.126000 | 0.931246 | 7.407296e10 | -0.009672 | -0.009652 | -0.009614 | 37.8208 | 45.6679 | 44.9880 | -0.464889 |
+| 172.86 | 0.1180 | 0.125977 | 0.934471 | 1.110245e10 | -0.013469 | -0.013439 | -0.013395 | 37.8024 | 45.6643 | 44.9886 | -0.468676 |
+| 172.57 | 0.1189 | 0.125988 | 0.932319 | 8.473332e10 | -0.009234 | -0.009206 | -0.009164 | 37.8109 | 45.6653 | 44.9259 | -0.464443 |
+| 172.57 | 0.1171 | 0.125988 | 0.933399 | 1.020828e10 | -0.013930 | -0.013909 | -0.013870 | 37.8123 | 45.6670 | 45.0513 | -0.469146 |
+| 173.34 | 0.1184 | 0.125958 | 0.936900 | 4.498203e9 | -0.015573 | -0.015532 | -0.015481 | 37.7868 | 45.6610 | 44.9612 | -0.470769 |
+
+=== TABLE 2a: Convention-I O(5) two-loop exact reduction residuals (gauge/Yukawa off) ===
+| lambda | b1_lam_h_res | b1_lam_hs_res | b1_lam_s_res | b2_lam_h_res | b2_lam_hs_res | b2_lam_s_res | b2_SM_lam_h_res | b2_singlet_lam_s_res | gamma_H2_res |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.1 | 5.551e-17 | 5.551e-17 | 0.000e0 | 0.000e0 | 0.000e0 | 0.000e0 | -5.551e-17 | -2.776e-17 | 0.000e0 |
+| 0.2 | 2.220e-16 | 2.220e-16 | 0.000e0 | 0.000e0 | 0.000e0 | 0.000e0 | -4.441e-16 | -2.220e-16 | 0.000e0 |
+| 0.5 | 0.000e0 | 0.000e0 | 0.000e0 | 0.000e0 | 0.000e0 | 0.000e0 | 0.000e0 | 0.000e0 | 0.000e0 |
+
+=== TABLE 2b: RK4 step-size O(h^4) convergence (Buttazzo reference m_t=173.34, alpha_s=0.1184) ===
+| dt | log10_mu_inst_GeV | lam_h_Island1 | lam_h_Island2 | d_log10_mu_inst_vs_0.005 | d_lam_h_Island1_vs_0.005 | d_lam_h_Island2_vs_0.005 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.040 | 9.653039074139 | -0.015531925775 | -0.015480584766 | -1.316e-11 | +2.673e-15 | +4.219e-15 |
+| 0.020 | 9.653039074151 | -0.015531925775 | -0.015480584766 | -6.448e-13 | +2.200e-15 | +2.387e-15 |
+| 0.010 | 9.653039074153 | -0.015531925775 | -0.015480584766 | +8.988e-13 | +5.088e-15 | +5.272e-15 |
+| 0.005 | 9.653039074152 | -0.015531925775 | -0.015480584766 | +0.000e0 | +0.000e0 | +0.000e0 |
+
+=== TABLE 3: hunt region A (TeV singlet +/- sin_theta, 95 GeV negative-shift rows, Z2 dark-matter rows; lambda_s(m_sigma)=0.18) ===
+| island | m_sigma | sin_theta | dlam_tree | lam_hs | v_sigma | kappa_lam | chi2_ir | ir_pass | stable_all | pert_pass | lam_h_UV | lam_s_UV | uv_hit |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | :--- | :--- | ---: | ---: | :--- |
+| Island1 | 250.0 | +0.120 | +0.005564 | +0.027348 | 414.4119 | 0.97745 | 2.9063 | true | false | true | -0.002723 | 0.651194 | false |
+| Island2 | 250.0 | +0.120 | +0.005564 | +0.027348 | 414.4119 | 0.97745 | 2.9063 | true | false | true | -0.002711 | 0.681312 | false |
+| Island1 | 250.0 | -0.120 | +0.005564 | -0.027348 | 414.4119 | 0.97950 | 2.9042 | true | false | true | -0.002815 | 0.650051 | false |
+| Island2 | 250.0 | -0.120 | +0.005564 | -0.027348 | 414.4119 | 0.97950 | 2.9042 | true | false | true | -0.002808 | 0.680043 | false |
+| Island1 | 250.0 | +0.200 | +0.015455 | +0.045428 | 410.3728 | 0.93580 | 4.7037 | true | true | true | 0.015306 | 0.677044 | false |
+| Island2 | 250.0 | +0.200 | +0.015455 | +0.045428 | 410.3728 | 0.93580 | 4.7037 | true | true | true | 0.015312 | 0.709791 | false |
+| Island1 | 250.0 | -0.200 | +0.015455 | -0.045428 | 410.3728 | 0.94540 | 4.6937 | true | true | true | 0.014821 | 0.671269 | false |
+| Island2 | 250.0 | -0.200 | +0.015455 | -0.045428 | 410.3728 | 0.94540 | 4.6937 | true | true | true | 0.014800 | 0.703359 | false |
+| Island1 | 500.0 | +0.120 | +0.027832 | +0.068497 | 827.6899 | 0.97796 | 2.9058 | true | true | true | 0.041021 | 0.696205 | false |
+| Island2 | 500.0 | +0.120 | +0.027832 | +0.068497 | 827.6899 | 0.97796 | 2.9058 | true | true | true | 0.041180 | 0.731326 | false |
+| Island1 | 500.0 | -0.120 | +0.027832 | -0.068497 | 827.6899 | 0.97899 | 2.9048 | true | true | true | 0.039232 | 0.676854 | false |
+| Island2 | 500.0 | -0.120 | +0.027832 | -0.068497 | 827.6899 | 0.97899 | 2.9048 | true | true | true | 0.039284 | 0.709697 | false |
+| Island1 | 500.0 | +0.200 | +0.077311 | +0.114065 | 817.5609 | 0.93819 | 4.7012 | true | true | true | 0.276521 | 1.029429 | false |
+| Island2 | 500.0 | +0.200 | +0.077311 | +0.114065 | 817.5609 | 0.93819 | 4.7012 | true | true | true | 0.284473 | 1.111765 | false |
+| Island1 | 500.0 | -0.200 | +0.077311 | -0.114065 | 817.5609 | 0.94301 | 4.6962 | true | true | true | 0.251843 | 0.845301 | false |
+| Island2 | 500.0 | -0.200 | +0.077311 | -0.114065 | 817.5609 | 0.94301 | 4.6962 | true | true | true | 0.257185 | 0.897630 | false |
+| Island1 | 1000.0 | +0.120 | +0.116905 | +0.143906 | 1654.8123 | 0.97822 | 2.9055 | true | true | true | 1.055189 | 1.781447 | false |
+| Island2 | 1000.0 | +0.120 | +0.116905 | +0.143906 | 1654.8123 | 0.97822 | 2.9055 | true | true | true | 1.170509 | 2.056870 | false |
+| Island1 | 1000.0 | -0.120 | +0.116905 | -0.143906 | 1654.8123 | 0.97874 | 2.9050 | true | true | true | 0.855980 | 1.013415 | false |
+| Island2 | 1000.0 | -0.120 | +0.116905 | -0.143906 | 1654.8123 | 0.97874 | 2.9050 | true | true | true | 0.923172 | 1.091867 | false |
+| Island1 | 1000.0 | +0.200 | +0.324737 | +0.239792 | 1633.5256 | 0.93940 | 4.7000 | true | true | true | 11.815174 | 11.790853 | false |
+| Island2 | 1000.0 | +0.200 | +0.324737 | +0.239792 | 1633.5256 | 0.93940 | 4.7000 | true | true | true | 11.816262 | 11.791966 | false |
+| Island1 | 1000.0 | -0.200 | +0.324737 | -0.239792 | 1633.5256 | 0.94181 | 4.6974 | true | false | false | NaN | NaN | false |
+| Island2 | 1000.0 | -0.200 | +0.324737 | -0.239792 | 1633.5256 | 0.94181 | 4.6974 | true | false | false | NaN | NaN | false |
+| Island1 | 2000.0 | +0.120 | +0.473198 | +0.291269 | 3309.3409 | 0.97835 | 2.9054 | true | true | true | 11.824539 | 11.800388 | false |
+| Island2 | 2000.0 | +0.120 | +0.473198 | +0.291269 | 3309.3409 | 0.97835 | 2.9054 | true | true | true | 11.825573 | 11.801924 | false |
+| Island1 | 2000.0 | -0.120 | +0.473198 | -0.291269 | 3309.3409 | 0.97861 | 2.9051 | true | false | false | NaN | NaN | false |
+| Island2 | 2000.0 | -0.120 | +0.473198 | -0.291269 | 3309.3409 | 0.97861 | 2.9051 | true | false | false | NaN | NaN | false |
+| Island1 | 2000.0 | +0.200 | +1.314439 | +0.485422 | 3266.2526 | 0.94000 | 4.6993 | true | true | true | 11.735164 | 11.849080 | false |
+| Island2 | 2000.0 | +0.200 | +1.314439 | +0.485422 | 3266.2526 | 0.94000 | 4.6993 | true | true | true | 11.689247 | 11.855733 | false |
+| Island1 | 2000.0 | -0.200 | +1.314439 | -0.485422 | 3266.2526 | 0.94121 | 4.6981 | true | false | false | NaN | NaN | false |
+| Island2 | 2000.0 | -0.200 | +1.314439 | -0.485422 | 3266.2526 | 0.94121 | 4.6981 | true | false | false | NaN | NaN | false |
+| Island1 | 95.0 | +0.000 | -0.000000 | -0.000000 | 158.3333 | 1.00000 | 2.2804 | true | false | true | -0.011542 | 0.655178 | false |
+| Island2 | 95.0 | +0.000 | -0.000000 | -0.000000 | 158.3333 | 1.00000 | 2.2804 | true | false | true | -0.011502 | 0.685575 | false |
+| Island1 | 95.0 | +0.150 | -0.001230 | -0.012503 | 159.6360 | 0.96124 | 3.3835 | true | false | true | -0.013160 | 0.657800 | false |
+| Island2 | 95.0 | +0.150 | -0.001230 | -0.012503 | 159.6360 | 0.96124 | 3.3835 | true | false | true | -0.013105 | 0.688455 | false |
+| Island1 | 95.0 | -0.150 | -0.001230 | +0.012503 | 159.6360 | 0.97165 | 3.3730 | true | false | true | -0.013152 | 0.657913 | false |
+| Island2 | 95.0 | -0.150 | -0.001230 | +0.012503 | 159.6360 | 0.97165 | 3.3730 | true | false | true | -0.013096 | 0.688581 | false |
+| Island1 | 500.0 | +0.000 | +0.000000 | +0.200000 | 833.3333 | 1.00000 | 2.2804 | true | true | true | 0.110099 | 4.486951 | false |
+| Island2 | 500.0 | +0.000 | +0.000000 | +0.200000 | 833.3333 | 1.00000 | 2.2804 | true | true | true | 0.126193 | 5.683191 | false |
+| Island1 | 500.0 | +0.000 | +0.000000 | +0.350000 | 833.3333 | 1.00000 | 2.2804 | true | true | false | NaN | NaN | false |
+| Island2 | 500.0 | +0.000 | +0.000000 | +0.350000 | 833.3333 | 1.00000 | 2.2804 | true | true | false | NaN | NaN | false |
+| Island1 | 500.0 | +0.000 | +0.000000 | +0.500000 | 833.3333 | 1.00000 | 2.2804 | true | true | false | NaN | NaN | false |
+| Island2 | 500.0 | +0.000 | +0.000000 | +0.500000 | 833.3333 | 1.00000 | 2.2804 | true | true | false | NaN | NaN | false |
+
+=== TABLE 4: hunt region B heavy singlet (M_sigma, y_nu; benchmark lambda_hs(M_sigma)=0.20, lambda_s(M_sigma)=0.18, exact small-mixing inversion; M_R=M_sigma) + PS-3 bridge ===
+| scheme | island | M_sigma | y_nu | dlam_tree | stable_all | pert_pass | lam_h_UV | lam_s_UV | uv_hit |
+| :--- | :--- | ---: | ---: | ---: | :--- | :--- | ---: | ---: | :--- |
+| EFT | Island1 | 1.000e9 | 0.0 | +0.222222 | true | true | 0.655521 | 0.510408 | false |
+| EFT | Island2 | 1.000e9 | 0.0 | +0.222222 | true | true | 0.696209 | 0.540103 | false |
+| EFT | Island1 | 1.000e9 | 0.3 | +0.222222 | true | true | 0.714687 | 0.520607 | false |
+| EFT | Island2 | 1.000e9 | 0.3 | +0.222222 | true | true | 0.764332 | 0.552389 | false |
+| EFT | Island1 | 1.000e9 | 0.5 | +0.222222 | true | true | 0.787308 | 0.538454 | false |
+| EFT | Island2 | 1.000e9 | 0.5 | +0.222222 | true | true | 0.850077 | 0.573962 | false |
+| EFT | Island1 | 1.000e9 | 0.7 | +0.222222 | true | true | 0.736301 | 0.560529 | false |
+| EFT | Island2 | 1.000e9 | 0.7 | +0.222222 | true | true | 0.794594 | 0.600239 | false |
+| EFT | Island1 | 1.000e10 | 0.0 | +0.222222 | true | true | 0.509336 | 0.420144 | true |
+| EFT | Island2 | 1.000e10 | 0.0 | +0.222222 | true | true | 0.533494 | 0.439867 | true |
+| EFT | Island1 | 1.000e10 | 0.3 | +0.222222 | true | true | 0.542777 | 0.425150 | true |
+| EFT | Island2 | 1.000e10 | 0.3 | +0.222222 | true | true | 0.571129 | 0.445790 | true |
+| EFT | Island1 | 1.000e10 | 0.5 | +0.222222 | true | true | 0.579317 | 0.433836 | true |
+| EFT | Island2 | 1.000e10 | 0.5 | +0.222222 | true | true | 0.613191 | 0.456076 | false |
+| EFT | Island1 | 1.000e10 | 0.7 | +0.222222 | true | true | 0.539993 | 0.445116 | true |
+| EFT | Island2 | 1.000e10 | 0.7 | +0.222222 | true | true | 0.570713 | 0.469286 | true |
+| EFT | Island1 | 1.110e11 | 0.0 | +0.222222 | false | true | 0.417137 | 0.356198 | false |
+| EFT | Island2 | 1.110e11 | 0.0 | +0.222222 | false | true | 0.433039 | 0.370213 | false |
+| EFT | Island1 | 1.110e11 | 0.3 | +0.222222 | false | true | 0.437487 | 0.358747 | false |
+| EFT | Island2 | 1.110e11 | 0.3 | +0.222222 | false | true | 0.455673 | 0.373208 | true |
+| EFT | Island1 | 1.110e11 | 0.5 | +0.222222 | false | true | 0.457370 | 0.363163 | true |
+| EFT | Island2 | 1.110e11 | 0.5 | +0.222222 | false | true | 0.478288 | 0.378394 | true |
+| EFT | Island1 | 1.110e11 | 0.7 | +0.222222 | false | true | 0.427557 | 0.369112 | false |
+| EFT | Island2 | 1.110e11 | 0.7 | +0.222222 | false | true | 0.446151 | 0.385324 | false |
+| EFT | Island1 | 1.000e12 | 0.0 | +0.222222 | false | true | 0.360649 | 0.313369 | false |
+| EFT | Island2 | 1.000e12 | 0.0 | +0.222222 | false | true | 0.372328 | 0.324156 | false |
+| EFT | Island1 | 1.000e12 | 0.3 | +0.222222 | false | true | 0.374188 | 0.314774 | false |
+| EFT | Island2 | 1.000e12 | 0.3 | +0.222222 | false | true | 0.387323 | 0.325808 | false |
+| EFT | Island1 | 1.000e12 | 0.5 | +0.222222 | false | true | 0.386159 | 0.317211 | false |
+| EFT | Island2 | 1.000e12 | 0.5 | +0.222222 | false | true | 0.400892 | 0.328672 | false |
+| EFT | Island1 | 1.000e12 | 0.7 | +0.222222 | false | true | 0.363207 | 0.320578 | false |
+| EFT | Island2 | 1.000e12 | 0.7 | +0.222222 | false | true | 0.376111 | 0.332604 | false |
+| PS3_bridge | Island1 | 1.110e11 | 0.0 | +0.222222 | false | true | 0.410975 | 0.355486 | false |
+| PS3_bridge | Island2 | 1.110e11 | 0.0 | +0.222222 | false | true | 0.425990 | 0.369353 | false |
+| PS3_bridge | Island1 | 1.110e11 | 0.3 | +0.222222 | false | true | 0.430847 | 0.357997 | false |
+| PS3_bridge | Island2 | 1.110e11 | 0.3 | +0.222222 | false | true | 0.448037 | 0.372299 | false |
+| PS3_bridge | Island1 | 1.110e11 | 0.5 | +0.222222 | false | true | 0.450221 | 0.362348 | false |
+| PS3_bridge | Island2 | 1.110e11 | 0.5 | +0.222222 | false | true | 0.470016 | 0.377401 | true |
+| PS3_bridge | Island1 | 1.110e11 | 0.7 | +0.222222 | false | true | 0.421013 | 0.368215 | false |
+| PS3_bridge | Island2 | 1.110e11 | 0.7 | +0.222222 | false | true | 0.438589 | 0.384225 | false |
+
+# PS3_bridge note: alpha_inv_GUT = (41.4850, 41.4809, 41.5061) (same across y_nu; sim-oracle PS-3 two-loop gauge running from M_PS=1.11e11 GeV).

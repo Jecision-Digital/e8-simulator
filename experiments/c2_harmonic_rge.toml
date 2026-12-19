@@ -1,0 +1,11 @@
+# C-2 canonical suite template（kind = c2）
+[experiment]
+kind = "c2"
+name = "c2_harmonic_rge"
+description = "C-2: Z_harm calibration + KK tower RGE (canonical)"
+
+[c2]
+r_perps = [83.0]
+b_kks = [1.0]
+include_discrete_d6 = true
+r_cut = 8.2

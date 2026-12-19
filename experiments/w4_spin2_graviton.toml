@@ -1,0 +1,5 @@
+# Wave 4 / A-2 canonical v0.6 Playground template (kind = w4_spin2_graviton)
+[experiment]
+kind = "w4_spin2_graviton"
+name = "w4_spin2_graviton"
+description = "A-2 spin-2 dispersion, Maxwell matching, isotropy and Verlet GW packet"

@@ -1,0 +1,5 @@
+# Wave 2 / A-5 canonical v0.6 Playground template (kind = w2_jackiw_rebbi)
+[experiment]
+kind = "w2_jackiw_rebbi"
+name = "w2_jackiw_rebbi"
+description = "A-5 8V Wilson-Callias zero modes and chirality sectors"

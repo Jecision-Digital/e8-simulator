@@ -1,0 +1,5 @@
+# Wave 7 canonical v0.7 Playground template (kind = w7_chiral_quench)
+[experiment]
+kind = "w7_chiral_quench"
+name = "w7_chiral_quench"
+description = "v0.7-W3 16V chiral zero-mode quench, mirror operator and time reversal"

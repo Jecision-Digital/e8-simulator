@@ -1,0 +1,5 @@
+# Wave 10 canonical v0.9.2 Playground template (kind = w10_lorentzian_wdw_chord)
+[experiment]
+kind = "w10_lorentzian_wdw_chord"
+name = "w10_lorentzian_wdw_chord"
+description = "v0.9.2 QG-4A symmetric-reduced Midi-Superspace 4D Lorentzian Mixmaster WDW coupled-chord spectrum, symplectic DeWitt current, Page-Wootters D2 clock bounce, hybrid Q3 vacuum feedback and five-scale pluck test"

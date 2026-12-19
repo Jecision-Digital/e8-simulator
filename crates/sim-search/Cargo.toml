@@ -1,0 +1,27 @@
+[package]
+name = "sim-search"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# E8SIM-7B：Apple Accelerate FP64 LAPACK 後端（zheevd_ / dsyevd_）。
+# 預設關閉；不開時 sim-search 100% 回退純 Rust 黃金核，不連結任何系統 framework。
+# 僅在 macOS 上實際啟用 FFI（其他平台開此 feature 也不會編譯 Accelerate 模組）。
+accel-accelerate = []
+# E8SIM-7B：CUDA cuSOLVER 介面骨架（預設關閉；無 CUDA SDK 時仍可乾淨編譯）。
+accel-cusolver = []
+
+[dependencies]
+sim-core = { workspace = true }
+sim-geom = { workspace = true }
+sim-fields = { workspace = true }
+sim-oracle = { workspace = true }
+rayon = { workspace = true }

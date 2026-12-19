@@ -1,0 +1,5 @@
+# Wave 2 / A-4 canonical v0.6 Playground template (kind = w2_su2_monopole)
+[experiment]
+kind = "w2_su2_monopole"
+name = "w2_su2_monopole"
+description = "A-4 SU(2) t Hooft-Polyakov soliton and gauge invariance"

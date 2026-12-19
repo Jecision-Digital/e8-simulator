@@ -1,0 +1,39 @@
+=== DIAG TABLE: 3D bubble wall volume-constrained relaxation (m_sigma=122, T_ref=40, R_lat=3.2) ===
+| mesh | V | S3_DEC/T | rel_to_1d | grad_res | mu_Q | Q_init | Q_final | R_eff | cv_5fold | cv_3fold | cv_2fold | cv_all | mean_5fold | mean_3fold | mean_2fold |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| D6 | 1727 | 405.9378 | -0.6272 | 9.880e-8 | -1.5590e-1 | 4.279959e3 | 4.279959e3 | 3.6325 | 2.528e-16 | 7.270e-2 | 5.303e-2 | 7.760e-2 | 14.1968 | 14.3409 | 14.4639 |
+| D6_shift | 1723 | 514.8743 | -0.5271 | 9.990e-8 | -1.1144e-1 | 4.224614e3 | 4.224614e3 | 3.4452 | 6.469e-2 | 1.090e-1 | 1.004e-1 | 1.292e-1 | 15.2343 | 15.4125 | 15.3968 |
+| Z3 | 1791 | 599.6443 | -0.4493 | 9.595e-8 | -1.0903e-1 | 4.182570e3 | 4.182570e3 | 3.4433 | 8.167e-3 | 1.603e-2 | 1.839e-2 | 7.935e-2 | 13.9282 | 13.9749 | 13.9630 |
+
+=== DIAG 1D: path-restricted vs free two-field O(3) (T_ref=40) ===
+| item | value |
+| :--- | ---: |
+| path_restricted_s3_over_t | 1088.858876 |
+| profile_radius | 2.714827 |
+| w_false | 6.003044 |
+| profile_h0 | 6.013274 |
+| profile_s0 | 0.042003 |
+| path_bounce_2field_ode_resid | max_rx=1.419179e1 max_ry=1.358219e1 |
+| radial_relax(Q=Q_init) | S3/T=691.8744 Q=2.561802e3 mu_Q=-1.4014e-1 grad_res=5.30e-2 x0=5.8768 y0=0.0295 iters=99999 |
+| radial_bisect 0 Q=0.60000*Q0 | S3/T=770.2862 mu_Q=4.1719e-3 grad_res=2.22e-2 x0=5.7787 y0=0.0602 iters=99999 |
+| radial_bisect 1 Q=0.70000*Q0 | S3/T=765.1622 mu_Q=-4.2504e-2 grad_res=1.90e-2 x0=5.7597 y0=0.0463 iters=99999 |
+| radial_bisect 2 Q=0.65000*Q0 | S3/T=769.2164 mu_Q=-2.0425e-2 grad_res=3.35e-2 x0=5.7676 y0=0.0525 iters=99999 |
+| radial_bisect 3 Q=0.62500*Q0 | S3/T=770.1449 mu_Q=-8.4713e-3 grad_res=2.09e-2 x0=5.7772 y0=0.0562 iters=99999 |
+| radial_bisect 4 Q=0.61250*Q0 | S3/T=770.3170 mu_Q=-2.2405e-3 grad_res=7.48e-2 x0=5.7698 y0=0.0580 iters=99999 |
+| radial_bisect 5 Q=0.60625*Q0 | S3/T=770.3271 mu_Q=9.4276e-4 grad_res=2.15e-2 x0=5.7809 y0=0.0592 iters=99999 |
+| radial_bisect 6 Q=0.60938*Q0 | S3/T=770.3285 mu_Q=-6.5482e-4 grad_res=2.27e-2 x0=5.7703 y0=0.0585 iters=99999 |
+| radial_bisect 7 Q=0.60781*Q0 | S3/T=770.3292 mu_Q=1.4292e-4 grad_res=2.81e-2 x0=5.7852 y0=0.0590 iters=99999 |
+| radial_bisect 8 Q=0.60859*Q0 | S3/T=770.3292 mu_Q=-2.5612e-4 grad_res=2.12e-2 x0=5.7826 y0=0.0588 iters=99999 |
+| radial_bisect 9 Q=0.60820*Q0 | S3/T=770.3294 mu_Q=-5.6974e-5 grad_res=3.18e-2 x0=5.7768 y0=0.0588 iters=99999 |
+| radial_bisect 10 Q=0.60801*Q0 | S3/T=770.3294 mu_Q=4.2876e-5 grad_res=2.16e-2 x0=5.7792 y0=0.0589 iters=99999 |
+| radial_bisect 11 Q=0.60811*Q0 | S3/T=770.3294 mu_Q=-7.0703e-6 grad_res=3.12e-2 x0=5.7776 y0=0.0589 iters=99999 |
+| radial_free_bounce Q*=0.608057*Q0 | S3/T=770.3293 mu_Q=1.8055e-5 grad_res=2.12e-2 x0=5.7822 y0=0.0589 |
+| radial_profile r=0.00 | x=5.78224 y=0.05889 |
+| radial_profile r=4.00 | x=0.09387 y=5.82172 |
+| radial_profile r=8.00 | x=0.00000 y=6.00300 |
+| radial_profile r=12.00 | x=0.00000 y=6.00304 |
+| radial_profile r=16.00 | x=0.00000 y=6.00304 |
+| radial_free_bounce_n800 Q*=0.608057*Q0 | S3/T=770.6497 mu_Q=5.8503e-5 grad_res=4.59e-2 x0=5.0925 y0=0.0497 |
+| shooting_from_radial(R_max=12) failed | x_end=-4.7505742901000175e-1 y_end=1.0195120058552666e-1 ok=true |
+| shooting_from_radial(R_max=20) failed | x_end=1.4916416576978184e-1 y_end=-7.99749768774571e-2 ok=true |
+| shooting_from_radial(R_max=30) failed | x_end=-1.8826683895759683e-1 y_end=-1.7603892255270454e-2 ok=true |

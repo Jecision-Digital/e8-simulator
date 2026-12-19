@@ -1,0 +1,5 @@
+# Wave 7 canonical v0.7 Playground template (kind = w7_double_wall_regge)
+[experiment]
+kind = "w7_double_wall_regge"
+name = "w7_double_wall_regge"
+description = "v0.7-W3 dynamic double-wall Regge: 5-cell Csaki asymmetry and D6 cavity Z_harm"

@@ -1,0 +1,16 @@
+# G-3 canonical suite template（kind = g3）
+[experiment]
+kind = "g3"
+name = "g3_self_gravity"
+description = "G-3: Schrodinger-Newton self-gravity + ADM backreaction (canonical)"
+
+[g3]
+g_grav_values = [20.0]
+r_ints = [8.2]
+collapse_g_values = [80.0]
+collapse_r_int = 5.2
+orbital_g = 80.0
+orbital_r_ints = [5.2]
+adm_g = 20.0
+adm_r_int = 8.2
+alpha_pn_values = [0.0, 0.05, 0.1]

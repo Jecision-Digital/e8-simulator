@@ -1,0 +1,60 @@
+# E8SIM-10B：C-1 平滑視窗參數空間首戰（實驗協議 v1.1，TA 核定）
+#
+# 本檔即實驗定義：所有掃描盒、取樣數、漏斗配額與門檻皆在此。
+# Rust 程式碼只提供通用引擎（ExperimentSpec），不含任何 C-1 專屬魔數；
+# 改本檔參數（例如 w0_steps）即可跑新實驗，不需重編。
+# 協議 v1.3：Stage 2A 採 4 縮放 × 2 獨立相子 × 4 κ（不含 κ=0；κ=0 由 HardStep 代表）。
+# 執行：sim-cli run --spec experiments/c1_smooth_window_v1_1.toml --out-dir <DIR>
+# .e8meta.json 會記錄本檔的 spec_path 與 spec_sha256，確保逐位元可重現。
+
+[experiment]
+name = "c1w_fs_050_r900"
+description = "C-1 smooth-window ln(phi)-DSI phase diagram + photon zero-mass funnel (protocol v1.1)"
+seed = 0
+
+[geometry]
+r_par_cut = 9.00
+a_tau = 1.2591
+window_kinds = ["HardStep"]
+w0_min = 0.80
+w0_max = 0.8001
+w0_steps = 2
+sigma_w_values = [0.22]
+
+[stage1_geom_dsi]
+enabled = true
+n_scales = 12
+m_phason = 32
+phason_radius = 1.2
+pruning_mode = "unpruned_sweep"
+
+[stage2_spectrum]
+enabled = true
+schemes = ["SchemeB"]
+kappa_perp_values = [0.1]
+lambda = 0.50
+n_scales_2a = 8
+m_phason_2a = 4
+top_k_window_kinds = ["HardStep"]
+top_k_per_window = 1
+canonical_w0 = 0.80
+canonical_controls = ["HardStep"]
+stratified_slices = 1
+stratified_per_slice = 1
+refined_top_n = 1
+refined_m_phason = 16
+refine_a1_over_mean_below = 1.0
+pruning_mode = "explicit_bounds"
+
+[stage2_photon]
+enable_g5 = true
+g5_a1_over_mean_below = 1.0
+g5_top_n = 4
+g5_max_candidates = 4
+g5_seed = 6840134790708985858
+enable_caliper = true
+caliper_r_win = 5.00
+caliper_n_half = 8
+caliper_max_candidates = 4
+caliper_m_gamma_below = 1.0
+caliper_control_kappa = 0.1

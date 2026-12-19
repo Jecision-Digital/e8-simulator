@@ -1,0 +1,5 @@
+# Wave 3 / B-5 canonical v0.6 Playground template (kind = w3_double_wall)
+[experiment]
+kind = "w3_double_wall"
+name = "w3_double_wall"
+description = "B-5 double-wall cavity, tunneling split and SSOT fixed points"

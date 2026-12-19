@@ -1,0 +1,5 @@
+# Wave 4 / A-3 canonical v0.6 Playground template (kind = w4_quantum_bounce)
+[experiment]
+kind = "w4_quantum_bounce"
+name = "w4_quantum_bounce"
+description = "A-3 fixed-coordinate zero-point energy, Gaussian barrier and WDW bounce"

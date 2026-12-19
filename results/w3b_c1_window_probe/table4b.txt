@@ -1,0 +1,10 @@
+
+=== TABLE 4B: stochastic C-1 ===
+| delta | win | wout | mean_v_cell | mean_rho | max_div | a1_geom_ens | a1_geom_single | a1_spec_ens | a1_spec_single | c_em_mean | c_em_std | max_m_gamma |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.00 | 0.800000 | 0.800000 | 1.008709 | 0.991367 | 2.687e-15 | 6.072142 | 6.072142 | 0.143571 | 0.143571 | 0.997845 | 0.000e0 | 1.688e-14 |
+| 0.15 | 0.677126 | 0.916112 | 1.019423 | 0.980947 | 3.407e-15 | 0.052315 | 5.922605 | 0.112764 | 0.148076 | 0.979778 | 9.967e-3 | 6.022e-13 |
+| 0.30 | 0.550766 | 1.022851 | 0.973646 | 1.027067 | 2.487e-15 | 0.045437 | 6.059574 | 0.106346 | 0.143639 | 0.948670 | 1.197e-2 | 4.761e-13 |
+| 0.50 | 0.382674 | 1.148021 | 1.006595 | 0.993448 | 2.820e-15 | 0.017708 | 5.984939 | 0.059142 | 0.147085 | 0.961882 | 2.162e-2 | 3.961e-13 |
+
+A note: a1_geom_single is the raw q_geom = sum(diag_sum)/sum(star0) at s=1, seed 0 (an absolute level ~6.0; delta=0 has no phase scan, so both columns share it); a1_geom_ens is ptp/mean over the 16-seed x 8-Pisot-phase ensemble (~0.02-0.05, dimensionless phase variation). The ~100x gap is level-vs-amplitude, not a leftover x100 factor.

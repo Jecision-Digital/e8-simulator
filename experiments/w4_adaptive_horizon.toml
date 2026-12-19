@@ -1,0 +1,5 @@
+# Wave 4 / B-4 canonical v0.6 Playground template (kind = w4_adaptive_horizon)
+[experiment]
+kind = "w4_adaptive_horizon"
+name = "w4_adaptive_horizon"
+description = "B-4 adaptive Planck-spacing horizon entropy and MOTS area law"
