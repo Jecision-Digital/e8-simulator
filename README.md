@@ -3,7 +3,7 @@
 ![e8-simulator overview banner](docs/assets/showcase/hero_showcase_banner.png)
 
 ![release](https://img.shields.io/badge/release-sim--v0.9.3-blue)
-[![CI](https://github.com/jecisiondigital/e8-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/jecisiondigital/e8-simulator/actions/workflows/ci.yml)
+[![CI](https://github.com/Jecision-Digital/e8-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/Jecision-Digital/e8-simulator/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](LICENSE-MIT)
 [![Docs](https://img.shields.io/badge/docs-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE-DOCS)
 ![Lean 4](https://img.shields.io/badge/Lean-4.36.0-9cf)
@@ -27,13 +27,13 @@ The cumulative experiment index holds **37 items** across the core geometry line
 
 **Release PDFs** (also attached to the GitHub `sim-v0.9.3` release and archived on Zenodo):
 
-- [English monograph — 57 pages](https://github.com/jecisiondigital/e8-simulator/releases/download/sim-v0.9.3/e8_monograph_en.pdf)
-- [中文專著 — 56 頁](https://github.com/jecisiondigital/e8-simulator/releases/download/sim-v0.9.3/e8_monograph_zh.pdf)
+- [English monograph — 57 pages](https://github.com/Jecision-Digital/e8-simulator/releases/download/sim-v0.9.3/e8_monograph_en.pdf)
+- [中文專著 — 56 頁](https://github.com/Jecision-Digital/e8-simulator/releases/download/sim-v0.9.3/e8_monograph_zh.pdf)
 
 **Online editions:**
 
-- [English twelve-chapter full book (mdBook)](https://jecisiondigital.github.io/e8-simulator/)
-- [中文完整書（mdBook）](https://jecisiondigital.github.io/e8-simulator/zh/)
+- [English twelve-chapter full book (mdBook)](https://jecision-digital.github.io/e8-simulator/)
+- [中文完整書（mdBook）](https://jecision-digital.github.io/e8-simulator/zh/)
 
 Citation metadata is in [`CITATION.cff`](CITATION.cff); the Zenodo DOI will be added after the archived release is minted.
 

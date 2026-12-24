@@ -24,7 +24,7 @@ PATTERNS = [
     ('v0.x-Wy', r'v0\.[5-9]-W\d'),
     ('Step 0', r'Step\s*0'),
     ('Pool A/B', r'Pool\s*[AB]'),
-    ('小魚/學姊/TA/t_ring', r'小魚|學姊|\bTA\b|t_ring'),
+    ('TA/t_ring', r'\bTA\b|t_ring'),
     ('規約 I', r'規約\s*I'),
     ('Gate N', r'Gate\s*[1-6]'),
     ('島 1/2', r'島\s*[12]'),

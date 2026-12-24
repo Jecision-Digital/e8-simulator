@@ -9,8 +9,8 @@ authors:
     given-names: Yen-Fu
     affiliation: "Jecision Digital Co., Ltd."
 license: "MIT OR Apache-2.0"
-repository-code: "https://github.com/jecisiondigital/e8-simulator"
-url: "https://jecisiondigital.github.io/e8-simulator/"
+repository-code: "https://github.com/Jecision-Digital/e8-simulator"
+url: "https://jecision-digital.github.io/e8-simulator/"
 abstract: "Zero-dependency Rust and Lean 4 computational laboratory for verified physics on 3D icosahedral quasicrystals (D6 -> H3), with 37 reproducible experiments, 29 templates, 25 centralized numerical-audit locks, 11 Lean modules, 100 machine-checked theorem/lemma declarations, and 45 Rust-to-Lean anchors. The release also provides English and Chinese monograph PDFs, and the project maintains English and Chinese online editions."
 keywords:
   - computational physics

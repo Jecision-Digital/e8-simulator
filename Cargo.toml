@@ -18,8 +18,8 @@ edition = "2021"
 rust-version = "1.78"
 license = "MIT OR Apache-2.0"
 authors = ["Jecision Digital Co., Ltd. <dev@jecision.com>"]
-repository = "https://github.com/jecisiondigital/e8-simulator"
-homepage = "https://github.com/jecisiondigital/e8-simulator"
+repository = "https://github.com/Jecision-Digital/e8-simulator"
+homepage = "https://github.com/Jecision-Digital/e8-simulator"
 
 [workspace.lints.rust]
 unsafe_code = "deny"
