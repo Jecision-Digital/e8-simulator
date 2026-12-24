@@ -39,7 +39,7 @@ Citation metadata is in [`CITATION.cff`](CITATION.cff); the Zenodo DOI will be a
 
 ## 2-minute Quickstart
 
-Requirements: a Rust toolchain (workspace MSRV 1.78), Python 3 for the 3D viewer, and optionally `numpy` + `matplotlib` for PNG rendering. The macOS Accelerate backend is optional (`--features sim-search/accel-accelerate`).
+Requirements: a Rust toolchain (workspace MSRV 1.78), Python 3 for the 3D viewer, and optionally `numpy` + `matplotlib` for PNG rendering. The macOS Accelerate backend is optional (`--features sim-search/accel-accelerate`). On Linux, PureRust needs no system library; the optional fast path uses `libopenblas-dev` with `--features sim-search/accel-openblas`.
 
 ```bash
 # 0) List every template (file / kind / name / description)
@@ -58,6 +58,10 @@ cargo run --release -p sim-cli -- run --spec experiments/w10_lefschetz_thimble.t
 
 # 3) Optional: enable the Accelerate backend on macOS
 cargo run --release -p sim-cli --features sim-search/accel-accelerate -- run --spec experiments/w8_d6_fopt.toml --out-dir /tmp/w8
+
+# 3b) Optional on Linux: install OpenBLAS and select the OpenBLAS backend
+sudo apt-get install -y libopenblas-dev
+cargo run --release -p sim-cli --features sim-search/accel-openblas -- run --spec experiments/w8_d6_fopt.toml --out-dir /tmp/w8-linux
 
 # 4) Inspect/summarise a stored 3D .vtu (always works, stdlib only)
 python3 scripts/viz_vtu.py results/vtu/m2_hedgehog.vtu
@@ -123,7 +127,9 @@ The physical stack is organized around four messenger sectors on one metric back
 ## Unified Playground CLI
 
 ```bash
-cargo build --release -p sim-cli [--features sim-search/accel-accelerate]
+cargo build --release -p sim-cli
+cargo build --release -p sim-cli --features sim-search/accel-accelerate   # macOS
+cargo build --release -p sim-cli --features sim-search/accel-openblas     # Linux, needs libopenblas-dev
 
 sim-cli list [--dir experiments] [--all]          # list templates (file / kind / name / description)
 sim-cli doctor                                    # OS, arch, threads, backend, Lean probe
@@ -229,6 +235,9 @@ See the [English](docs/sim/source/architecture_v1_9_0_en.md) / [中文](docs/sim
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --features sim-search/accel-accelerate -- -D warnings
 VECLIB_MAXIMUM_THREADS=1 cargo test --release -p sim-search --features accel-accelerate --test numerical_audit_locks  # 25/25
+cargo clippy --workspace --all-targets --features sim-search/accel-openblas -- -D warnings
+cargo test --release -p sim-search --features accel-openblas --test numerical_audit_locks
+cargo test --release -p sim-search --features accel-openblas --test openblas_differential
 cargo test --release -p sim-cli --test tools
 bash scripts/check_lean_anchors.sh                                                       # 11 modules / 45 anchors
 bash scripts/check_zone_a_zero_dep.sh --full                                            # 6/6 PASS

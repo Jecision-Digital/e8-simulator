@@ -8,7 +8,7 @@
 //! - [`pipeline`]：幾何 -> Dirac/光子卡尺 -> 訓練裁判之單點／批次評測管線。
 //!
 //! E8SIM-7B 模組（feature 預設全關，未開時自動回退純 Rust 黃金核）：
-//! - accel：Apple Accelerate FP64 後端與差分審計度量。
+//! - accel：Apple Accelerate / OpenBLAS FP64 後端與差分審計度量。
 //!
 //! E8SIM-10A 模組：
 //! - [`sampling`]：零外部依賴確定性 Halton(2,3,5) 與幾何旋鈕掃描盒；
@@ -17,6 +17,14 @@
 //! E8SIM-10B 模組（實驗即資料）：
 //! - [`spec`]：`ExperimentSpec` 純資料結構、驗證與確定性網格推導（零 C-1 魔數）；
 //! - [`pipeline`]：通用 spec 驅動的 Stage 1／2A／2B／2C 執行引擎。
+
+// 加速 feature 互斥與平台防呆（編譯期而不是 linker 期）。
+#[cfg(all(feature = "accel-accelerate", feature = "accel-openblas"))]
+compile_error!(
+    "accel-accelerate and accel-openblas are mutually exclusive; enable only one backend."
+);
+#[cfg(all(feature = "accel-accelerate", not(target_os = "macos")))]
+compile_error!("accel-accelerate is macOS-only; use accel-openblas on Linux.");
 
 pub mod backend;
 pub mod dsi;
@@ -28,7 +36,11 @@ pub mod runtime;
 pub mod sampling;
 pub mod spec;
 
-#[cfg(any(feature = "accel-accelerate", feature = "accel-cusolver"))]
+#[cfg(any(
+    feature = "accel-accelerate",
+    feature = "accel-cusolver",
+    feature = "accel-openblas"
+))]
 pub mod accel;
 pub mod suites;
 pub mod vtu;

@@ -1,6 +1,6 @@
 //! 統一 `ComputeBackend` 工廠：封裝 Zone B 的求解器／GEMM／SVD 選擇與 `SolverMode`。
 //!
-//! 目的：讓實驗模組與 examples 不再各自複製 `#[cfg(all(feature = "accel-accelerate", target_os = "macos"))]`
+//! 目的：讓實驗模組與 examples 不再各自複製後端 cfg 區塊
 //! 區塊；所有後端選擇、`.e8meta.json` 揭露與 `.e8ckpt` 指紋都從此入口取得。
 
 use sim_core::traits::{
@@ -12,6 +12,8 @@ use crate::io::BackendMeta;
 /// 本 crate 編譯時是否啟用 macOS Accelerate 後端。
 pub const ACCEL_ACCELERATE_ENABLED: bool =
     cfg!(all(feature = "accel-accelerate", target_os = "macos"));
+/// 本 crate 編譯時是否啟用 Linux OpenBLAS 後端。
+pub const ACCEL_OPENBLAS_ENABLED: bool = cfg!(feature = "accel-openblas");
 use crate::pipeline::{C1EigenBackend, SolverMode};
 
 /// 統一計算後端（包裝既有 `C1EigenBackend`，舊符號保持可用）。
@@ -30,7 +32,7 @@ pub struct ComputeBackend {
 }
 
 impl ComputeBackend {
-    /// 依編譯 feature 選擇後端（有 Accelerate 就用，否則純 Rust）。
+    /// 依編譯 feature 選擇後端（OpenBLAS / Accelerate，否則純 Rust）。
     pub fn select() -> Self {
         Self {
             inner: C1EigenBackend::select(),
@@ -72,11 +74,21 @@ impl ComputeBackend {
 
     /// 實對稱特徵解（幾何／DEC 純量哈密頓）。
     pub fn symmetric(&self) -> Box<dyn SymmetricEigensolver> {
-        #[cfg(all(feature = "accel-accelerate", target_os = "macos"))]
+        #[cfg(feature = "accel-openblas")]
+        {
+            Box::new(crate::accel::OpenBlasSymmetricEigensolver::new())
+        }
+        #[cfg(all(
+            not(feature = "accel-openblas"),
+            all(feature = "accel-accelerate", target_os = "macos")
+        ))]
         {
             Box::new(crate::accel::AccelerateSymmetricEigensolver::new())
         }
-        #[cfg(not(all(feature = "accel-accelerate", target_os = "macos")))]
+        #[cfg(not(any(
+            feature = "accel-openblas",
+            all(feature = "accel-accelerate", target_os = "macos")
+        )))]
         {
             Box::new(sim_geom::eigensolver::PureRustSymmetricEigensolver::new())
         }
@@ -84,11 +96,21 @@ impl ComputeBackend {
 
     /// 複數 SVD（手性 Gram 條件數護欄的 direct 路徑）。
     pub fn svd(&self) -> Box<dyn ComplexSvdEngine> {
-        #[cfg(all(feature = "accel-accelerate", target_os = "macos"))]
+        #[cfg(feature = "accel-openblas")]
+        {
+            Box::new(crate::accel::OpenBlasComplexSvd::new())
+        }
+        #[cfg(all(
+            not(feature = "accel-openblas"),
+            all(feature = "accel-accelerate", target_os = "macos")
+        ))]
         {
             Box::new(crate::accel::AccelerateComplexSvd::new())
         }
-        #[cfg(not(all(feature = "accel-accelerate", target_os = "macos")))]
+        #[cfg(not(any(
+            feature = "accel-openblas",
+            all(feature = "accel-accelerate", target_os = "macos")
+        )))]
         {
             Box::new(sim_fields::PureRustComplexSvd::new())
         }

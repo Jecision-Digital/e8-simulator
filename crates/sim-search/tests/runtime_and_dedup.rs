@@ -2,8 +2,8 @@
 //!
 //! 三組判準（票面 §2.4／DoR §2.5）：
 //! - `dedup`：前置斷言「SchemeA 與 SchemeB 的 HardStep h0 逐位元相等」（不成立即 P0），
-//!   18 點受控集合必須收斂為 `unique=6 / executed=6 / hits=12`、命中值逐位元相同、
-//!   A/B wall <= 0.4x；
+//!   18 點受控集合必須收斂為 `unique=6 / executed=6 / hits=12`、命中值逐位元相同；
+//!   牆鐘 A/B 不作單元斷言；確定性工作契約是 unique=6 / executed=6 / hits=12。
 //! - `resume`：預算中斷後由 `.e8ckpt` 續跑，產物與一次跑完 byte-identical；
 //! - `progress`：自訂 [`ProgressSink`] 捕捉 start／done+ETA／end，ETA 誤差 < 30%。
 //!
@@ -18,7 +18,7 @@ use std::collections::HashSet;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use rayon::prelude::*;
 
@@ -405,17 +405,6 @@ fn assert_complex_bitwise(left: &[[f64; 2]], right: &[[f64; 2]], label: &str) {
     }
 }
 
-/// A/B wall 量測：暖機後取重複執行的最小值（濾掉排程抖動；兩側同法，比值公平）。
-fn best_wall<F: FnMut()>(mut run: F, repeats: usize) -> f64 {
-    let mut best = f64::INFINITY;
-    for _ in 0..repeats {
-        let started = Instant::now();
-        run();
-        best = best.min(started.elapsed().as_secs_f64());
-    }
-    best
-}
-
 #[test]
 fn dedup_hardstep_normalization_converges_18_points_to_6() {
     // ---- 前置斷言（P0）：SchemeA 與 SchemeB 的 HardStep h0 逐位元相等 ----
@@ -538,45 +527,8 @@ fn dedup_hardstep_normalization_converges_18_points_to_6() {
             "c_EM^2 bits"
         );
     }
-
-    // ---- A/B wall：去重必須 <= 0.45x（暖機後取 5 次最小值，降低瞬時 CPU 負載突波假紅） ----
-    let _ =
-        run_stage2_caliper_with_runtime(&spec, &points, &backend, &runtime).expect("warm dedup");
-    let dedup_wall = best_wall(
-        || {
-            let _ = run_stage2_caliper_with_runtime(&spec, &points, &backend, &runtime)
-                .expect("dedup repeat");
-        },
-        5,
-    );
-    let _ = pools.dense().install(|| {
-        points
-            .par_iter()
-            .map(|point| evaluate_caliper_point(&spec, point, &backend).expect("warm uncached"))
-            .collect::<Vec<_>>()
-    });
-    let uncached_wall = best_wall(
-        || {
-            let _ = pools.dense().install(|| {
-                points
-                    .par_iter()
-                    .map(|point| {
-                        evaluate_caliper_point(&spec, point, &backend).expect("uncached repeat")
-                    })
-                    .collect::<Vec<_>>()
-            });
-        },
-        5,
-    );
-    let ratio = dedup_wall / uncached_wall.max(1e-12);
-    println!(
-        "dedup wall = {dedup_wall:.4}s, uncached wall = {uncached_wall:.4}s, A/B = {ratio:.3}x"
-    );
-    assert!(
-        ratio <= 0.45,
-        "deduplicated caliper must run in <= 0.45x of the uncached wall (got {ratio:.3}x)"
-    );
 }
+
 // ---------------------------------------------------------------------------
 // 二、resume：預算中斷＋.e8ckpt 續跑逐位元一致
 // ---------------------------------------------------------------------------

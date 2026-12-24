@@ -106,8 +106,9 @@ pub fn run_doctor() -> u8 {
         std::env::var("VECLIB_MAXIMUM_THREADS").unwrap_or_else(|_| "unset".to_string())
     );
     println!(
-        "  features     = sim-search/accel-accelerate={}",
-        sim_search::backend::ACCEL_ACCELERATE_ENABLED
+        "  features     = sim-search/accel-accelerate={} sim-search/accel-openblas={}",
+        sim_search::backend::ACCEL_ACCELERATE_ENABLED,
+        sim_search::backend::ACCEL_OPENBLAS_ENABLED
     );
     let backend = ComputeBackend::select();
     let meta = backend.backend_meta();

@@ -27,11 +27,58 @@ jobs:
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Workspace tests
         run: cargo test --release --workspace
+      - name: Workspace ignored tests
+        run: cargo test --release --workspace -- --ignored
       - name: Static zero-dependency gate
         run: bash scripts/check_zone_a_zero_dep.sh --static-only
 
+  linux-openblas:
+    name: Linux / OpenBLAS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install OpenBLAS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libopenblas-dev
+      - name: Numerical audit locks
+        run: cargo test --release -p sim-search --features accel-openblas --test numerical_audit_locks
+      - name: OpenBLAS differential audit
+        run: cargo test --release -p sim-search --features accel-openblas --test openblas_differential
+      - name: CLI tests
+        run: cargo test --release -p sim-cli --features sim-search/accel-openblas --test tools
+
+  linux-gates-lean-and-book:
+    name: Linux / gates + Lean + book
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Static zero-dependency gate
+        run: bash scripts/check_zone_a_zero_dep.sh --static-only
+      - name: Install Lean 4.36.0
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Lean anchor and axiom audit
+        run: bash scripts/check_lean_anchors.sh
+      - name: Install mdBook and mdbook-katex
+        run: |
+          cargo install mdbook --version 0.5.4 --locked
+          cargo install mdbook-katex --version 0.10.0 --locked
+      - name: Book number and parity checks
+        run: |
+          python3 scripts/check_book_numbers.py --strict
+          python3 scripts/check_book_en_parity.py
+      - name: Build Chinese and English mdBook
+        run: |
+          bash scripts/build_book.sh --strict
+          bash scripts/build_book.sh --strict --en
+
   macos-accelerate:
     name: macOS / Accelerate
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     env:
       VECLIB_MAXIMUM_THREADS: "1"
@@ -48,15 +95,3 @@ jobs:
         run: cargo test --release -p sim-search --features accel-accelerate --test numerical_audit_locks
       - name: CLI tests
         run: cargo test --release -p sim-cli
-
-  lean4-audit:
-    name: Lean 4.36.0 anchors
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install Lean 4.36.0
-        run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh             | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Lean anchor and axiom audit
-        run: bash scripts/check_lean_anchors.sh

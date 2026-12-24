@@ -9,6 +9,41 @@ This file is the compact audit trail for reproducing the stored result tables in
 - Run the commands below from the repository root. The example binaries write into `results/`; commit or snapshot an existing results tree before rerunning if you want to compare against it.
 - Timing columns and wall-clock fields are run-dependent. Scientific fields are deterministic for the stated backend and release build.
 
+## Linux first-class support
+
+Linux x86_64 is verified as a first-class build and test path. The stored canonical tables were generated on macOS with Apple Accelerate; Linux runs use a separate working tree and never overwrite the stored tables.
+
+PureRust (zero system dependencies):
+
+~~~bash
+cargo test --release --workspace
+cargo test --release --workspace -- --ignored
+bash scripts/check_lean_anchors.sh
+bash scripts/check_zone_a_zero_dep.sh --full
+python3 scripts/check_book_numbers.py --strict
+bash scripts/build_book.sh --strict
+bash scripts/build_book.sh --strict --en
+~~~
+
+OpenBLAS fast path (Ubuntu/Debian):
+
+~~~bash
+sudo apt-get install -y libopenblas-dev
+cargo test --release -p sim-search --features accel-openblas --test numerical_audit_locks
+cargo test --release -p sim-search --features accel-openblas --test openblas_differential
+cargo test --release -p sim-cli --features sim-search/accel-openblas --test tools
+~~~
+
+The OpenBLAS backend uses the same four Zone A operator traits and is selected with --features sim-search/accel-openblas. It is initialized single-threaded to avoid oversubscription with Rayon; set OPENBLAS_NUM_THREADS to override.
+
+On the verification host (Ubuntu 22.04.4 LTS, x86_64, 16-thread AMD Ryzen 7 5700X, Rust 1.100.1):
+
+- PureRust workspace tests, ignored tests, Lean anchors, six gates, book number checks and Chinese/English mdBook passed.
+- OpenBLAS passed the 25 numerical-audit locks, the OpenBLAS-vs-PureRust differential audit (Hermitian/Symmetric eigensolvers, complex GEMM, SVD), CLI tools and all 30 canonical examples (exit 0, 1656 s total; slowest cw3_c1_window_probe 812 s).
+- Same-host example comparison: c2 harmonic RGE scan 75 s with PureRust and 9 s with OpenBLAS.
+
+Cross-platform ULP note: x86_64 glibc and macOS arm64 can differ by a few ULP in degenerate or iterated quantities. At the canonical D6 Lambda=0.90 point, c_EM^2 differs by 1.457e-12 from the macOS reference; the golden test uses 5e-12 outside macOS arm64 and 1e-12 on macOS arm64. The Linux 30-example run matched the stored primary values within displayed precision; remaining differences were confined to backend/timing fields, last digits, and diagnostic stochastic/degenerate/iterative columns. Stored results were not overwritten.
+
 ## Canonical 30 example runs
 
 All rows use the release binary with Apple Accelerate. The `g1_metric_summary` example lives in `sim-geom`; the others live in `sim-search`.

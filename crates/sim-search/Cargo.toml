@@ -18,6 +18,9 @@ default = []
 accel-accelerate = []
 # E8SIM-7B：CUDA cuSOLVER 介面骨架（預設關閉；無 CUDA SDK 時仍可乾淨編譯）。
 accel-cusolver = []
+# Linux 一等公民：OpenBLAS LP64 BLAS/LAPACK 後端（系統 libopenblas，非 Rust crate）。
+# 與 accel-accelerate 互斥；不開時仍 100% 回退純 Rust。
+accel-openblas = []
 
 [dependencies]
 sim-core = { workspace = true }

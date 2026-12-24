@@ -69,9 +69,17 @@ pub fn evaluate_g5_point(
     stage0_check(&snapshot)?;
     if backend.use_chiral_2v() {
         // S5a：2V 手性 G5（含 H1/H2 分項），與 4V 路徑鎖在 1e-15。
-        #[cfg(all(feature = "accel-accelerate", target_os = "macos"))]
+        #[cfg(feature = "accel-openblas")]
+        let svd = crate::accel::OpenBlasComplexSvd::new();
+        #[cfg(all(
+            not(feature = "accel-openblas"),
+            all(feature = "accel-accelerate", target_os = "macos")
+        ))]
         let svd = crate::accel::AccelerateComplexSvd::new();
-        #[cfg(not(all(feature = "accel-accelerate", target_os = "macos")))]
+        #[cfg(not(any(
+            feature = "accel-openblas",
+            all(feature = "accel-accelerate", target_os = "macos")
+        )))]
         let svd = sim_fields::PureRustComplexSvd::new();
         let measurement = match point.scheme {
             crate::spec::SchemeKind::SchemeB => {
@@ -369,9 +377,17 @@ pub fn evaluate_caliper_point(
                 sim_fields::ChiralHalvedOperator::assemble_scheme_a(&snapshot, None)?
             }
         };
-        #[cfg(all(feature = "accel-accelerate", target_os = "macos"))]
+        #[cfg(feature = "accel-openblas")]
+        let svd = crate::accel::OpenBlasComplexSvd::new();
+        #[cfg(all(
+            not(feature = "accel-openblas"),
+            all(feature = "accel-accelerate", target_os = "macos")
+        ))]
         let svd = crate::accel::AccelerateComplexSvd::new();
-        #[cfg(not(all(feature = "accel-accelerate", target_os = "macos")))]
+        #[cfg(not(any(
+            feature = "accel-openblas",
+            all(feature = "accel-accelerate", target_os = "macos")
+        )))]
         let svd = sim_fields::PureRustComplexSvd::new();
         sim_fields::cavity_caliper_chiral_on_operator(
             &snapshot,

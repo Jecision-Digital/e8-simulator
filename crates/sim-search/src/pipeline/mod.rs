@@ -117,6 +117,9 @@ pub enum C1BackendKind {
     /// 預設**不使用**：TA amendment 尚未簽核（n=1212 正交性只作 diagnostic）。
     #[cfg(all(feature = "accel-accelerate", target_os = "macos"))]
     Mrrr(crate::accel::AccelerateZheevrEigensolver),
+    /// OpenBLAS zheevd_（feature accel-openblas；Linux 一等公民的 FP64 路徑）。
+    #[cfg(feature = "accel-openblas")]
+    OpenBlas(crate::accel::OpenBlasHermitianEigensolver),
     /// 純 Rust CpuReference（零 feature 時的黃金回退；慢但同口徑）。
     Reference(sim_fields::PureRustHermitianEigensolver),
     /// 測試用計數後端：與 Reference 完全同數值路徑，僅多計一次 eigenvalues 呼叫。
@@ -156,15 +159,27 @@ pub struct C1EigenBackend {
     solver_mode: SolverMode,
 }
 impl C1EigenBackend {
-    /// 依編譯 feature 選擇後端（有 Accelerate 就用，否則純 Rust）。
+    /// 依編譯 feature 選擇後端（OpenBLAS / Accelerate，否則純 Rust）。
     pub fn select() -> Self {
-        #[cfg(all(feature = "accel-accelerate", target_os = "macos"))]
+        #[cfg(feature = "accel-openblas")]
+        {
+            Self::with_default_kind(C1BackendKind::OpenBlas(
+                crate::accel::OpenBlasHermitianEigensolver::new(),
+            ))
+        }
+        #[cfg(all(
+            not(feature = "accel-openblas"),
+            all(feature = "accel-accelerate", target_os = "macos")
+        ))]
         {
             Self::with_default_kind(C1BackendKind::Accelerate(
                 crate::accel::AccelerateHermitianEigensolver::new(),
             ))
         }
-        #[cfg(not(all(feature = "accel-accelerate", target_os = "macos")))]
+        #[cfg(not(any(
+            feature = "accel-openblas",
+            all(feature = "accel-accelerate", target_os = "macos")
+        )))]
         {
             Self::with_default_kind(C1BackendKind::Reference(
                 sim_fields::PureRustHermitianEigensolver::new(),
@@ -177,13 +192,25 @@ impl C1EigenBackend {
     /// MRRR 只在 G5／卡尺的全譜路徑有意義；Stage 2A 的 eigenvalues 會退化为
     /// 全譜求解（正確但較慢），因本模式是 opt-in 實驗後端。
     pub fn select_mrrr() -> Self {
-        #[cfg(all(feature = "accel-accelerate", target_os = "macos"))]
+        #[cfg(feature = "accel-openblas")]
+        {
+            Self::with_default_kind(C1BackendKind::OpenBlas(
+                crate::accel::OpenBlasHermitianEigensolver::new(),
+            ))
+        }
+        #[cfg(all(
+            not(feature = "accel-openblas"),
+            all(feature = "accel-accelerate", target_os = "macos")
+        ))]
         {
             Self::with_default_kind(C1BackendKind::Mrrr(
                 crate::accel::AccelerateZheevrEigensolver::new(),
             ))
         }
-        #[cfg(not(all(feature = "accel-accelerate", target_os = "macos")))]
+        #[cfg(not(any(
+            feature = "accel-openblas",
+            all(feature = "accel-accelerate", target_os = "macos")
+        )))]
         {
             Self::with_default_kind(C1BackendKind::Reference(
                 sim_fields::PureRustHermitianEigensolver::new(),
@@ -195,12 +222,23 @@ impl C1EigenBackend {
     ///
     /// E8SIM-12 注入點：G5 的 `B = V†Y` 與光子卡尺的 10 次 `V†Y` 都經此引擎。
     pub fn gemm(&self) -> &'static dyn ComplexGemmEngine {
-        #[cfg(all(feature = "accel-accelerate", target_os = "macos"))]
+        #[cfg(feature = "accel-openblas")]
+        {
+            static GEMM: crate::accel::OpenBlasComplexGemm = crate::accel::OpenBlasComplexGemm;
+            &GEMM
+        }
+        #[cfg(all(
+            not(feature = "accel-openblas"),
+            all(feature = "accel-accelerate", target_os = "macos")
+        ))]
         {
             static GEMM: crate::accel::AccelerateComplexGemm = crate::accel::AccelerateComplexGemm;
             &GEMM
         }
-        #[cfg(not(all(feature = "accel-accelerate", target_os = "macos")))]
+        #[cfg(not(any(
+            feature = "accel-openblas",
+            all(feature = "accel-accelerate", target_os = "macos")
+        )))]
         {
             static GEMM: sim_fields::gemm::PureRustComplexGemm =
                 sim_fields::gemm::PureRustComplexGemm;
@@ -291,14 +329,24 @@ impl C1EigenBackend {
 
     /// 是否為硬體加速後端。
     pub fn is_accelerated(&self) -> bool {
-        #[cfg(all(feature = "accel-accelerate", target_os = "macos"))]
+        #[cfg(feature = "accel-openblas")]
+        {
+            matches!(&self.kind, C1BackendKind::OpenBlas(_))
+        }
+        #[cfg(all(
+            not(feature = "accel-openblas"),
+            all(feature = "accel-accelerate", target_os = "macos")
+        ))]
         {
             matches!(
                 &self.kind,
                 C1BackendKind::Accelerate(_) | C1BackendKind::Mrrr(_)
             )
         }
-        #[cfg(not(all(feature = "accel-accelerate", target_os = "macos")))]
+        #[cfg(not(any(
+            feature = "accel-openblas",
+            all(feature = "accel-accelerate", target_os = "macos")
+        )))]
         {
             false
         }
@@ -307,6 +355,8 @@ impl C1EigenBackend {
     /// 求解器描述子（寫入 meta 供溯源）。
     pub fn descriptor(&self) -> SolverDescriptor {
         match &self.kind {
+            #[cfg(feature = "accel-openblas")]
+            C1BackendKind::OpenBlas(solver) => solver.descriptor(),
             #[cfg(all(feature = "accel-accelerate", target_os = "macos"))]
             C1BackendKind::Accelerate(solver) => solver.descriptor(),
             #[cfg(all(feature = "accel-accelerate", target_os = "macos"))]
@@ -319,6 +369,8 @@ impl C1EigenBackend {
     /// 轉為特徵向量注入介面（G5 與光子卡尺需要全譜特徵向量）。
     pub fn as_solver(&self) -> &dyn sim_core::traits::HermitianEigensolver {
         match &self.kind {
+            #[cfg(feature = "accel-openblas")]
+            C1BackendKind::OpenBlas(solver) => solver,
             #[cfg(all(feature = "accel-accelerate", target_os = "macos"))]
             C1BackendKind::Accelerate(solver) => solver,
             #[cfg(all(feature = "accel-accelerate", target_os = "macos"))]
@@ -331,6 +383,10 @@ impl C1EigenBackend {
     /// 只求升序特徵值（Stage 2A 用；加速後端走 JOBZ=N）。
     pub fn eigenvalues(&self, n: usize, matrix: &[[f64; 2]]) -> Result<Vec<f64>, CampaignError> {
         match &self.kind {
+            #[cfg(feature = "accel-openblas")]
+            C1BackendKind::OpenBlas(solver) => solver
+                .solve_complex_hermitian_eigenvalues(n, matrix)
+                .map_err(|reason| CampaignError::Numeric(format!("eigensolver: {reason}"))),
             #[cfg(all(feature = "accel-accelerate", target_os = "macos"))]
             C1BackendKind::Accelerate(solver) => solver
                 .solve_complex_hermitian_eigenvalues(n, matrix)
@@ -384,7 +440,13 @@ impl Stage2APrecision {
 
 impl C1EigenBackend {
     /// 預設 Stage 2A 精度：有 Accelerate 用 FP32 粗篩，否則（純 Rust）只能 FP64。
+    /// OpenBLAS 後端目前只提供 FP64，也回傳 FP64。
     pub fn default_stage2a_precision(&self) -> Stage2APrecision {
+        #[cfg(feature = "accel-openblas")]
+        {
+            Stage2APrecision::Fp64
+        }
+        #[cfg(not(feature = "accel-openblas"))]
         if self.is_accelerated() {
             Stage2APrecision::Fp32Screen
         } else {

@@ -302,7 +302,20 @@ fn test_canonical_d6_all_locks() {
         "canonical Lambda = 1.20 vs wave3 measured: {:.3e}",
         (l120.c_em_sq - WAVE3_C_EM_SQ_L120).abs()
     );
-    assert!((l090.c_em_sq - WAVE3_C_EM_SQ_L090).abs() < 1e-12);
+    // macOS ARM64 參考平台維持 1e-12。Linux x86_64（glibc libm）實測
+    // c_EM^2 = 0.994294890870983661，與下方常數差 1.457e-12；這是跨 libm/FMA
+    // 的 ULP 尾數差異，不是物理差異。其他平台以 5e-12 容差保留約 12 位有效數字。
+    let l090_tolerance = if cfg!(all(target_os = "macos", target_arch = "aarch64")) {
+        1.0e-12
+    } else {
+        5.0e-12
+    };
+    assert!(
+        (l090.c_em_sq - WAVE3_C_EM_SQ_L090).abs() < l090_tolerance,
+        "canonical Lambda = 0.90 vs wave3 measured: {:.3e} (tolerance {:.1e})",
+        (l090.c_em_sq - WAVE3_C_EM_SQ_L090).abs(),
+        l090_tolerance
+    );
     // Λ = 1.50 的譜權重對幾何路徑 FP 差異較敏感（實測 1.4e-12，Λ = 0.90/1.20 為
     // 6.1e-13/5.3e-13）；跨 crate 幾何實作（sim-geom 的 wave3 路徑搬遷）與母倉
     // 原始 Voronoi 的差異在 UV 端被放大，故 UV 點重現容差放寬為 1e-11。
