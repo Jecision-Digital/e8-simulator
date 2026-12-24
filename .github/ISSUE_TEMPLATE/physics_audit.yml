@@ -1,0 +1,43 @@
+name: Physics audit finding
+description: Report a reproducibility issue, numerical discrepancy, or unsupported claim in a result or Lean anchor.
+title: "[physics-audit] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for scientific and numerical audit findings. Quote the exact table, command, or Lean declaration so the claim can be checked.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: sim-v0.9.3, commit b1b33b7
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim or result being audited
+      description: Link the table, section, experiment, or Lean declaration.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and reproduction
+      description: Include the command, backend, parameters, observed values, and comparison target.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and impact
+      description: Is this a local diagnostic, a stored canonical result, a gate failure, or a documentation claim?
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked both the stored table and the reproducibility instructions.
+        - label: I did not include private data, credentials, or local filesystem paths.

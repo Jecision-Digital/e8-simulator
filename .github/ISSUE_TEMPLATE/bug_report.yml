@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a reproducible defect, numerical discrepancy, or build failure.
+title: "[bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping verify e8-simulator. Please include enough detail to reproduce the issue without private data or credentials.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: sim-v0.9.3, commit b1b33b7
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Zone A (sim-core / sim-geom / sim-fields / sim-oracle)
+        - Zone B (sim-search / sim-cli)
+        - Lean formalization
+        - Stored results or tables
+        - Documentation or book
+        - Build, CI, or packaging
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Commands, input specification, and the smallest case that shows the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and logs
+      description: OS, architecture, Rust version, backend (PureRust / Accelerate / OpenBLAS), and relevant error output.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and checked the documentation.
+        - label: I removed credentials, private data, and local filesystem paths.

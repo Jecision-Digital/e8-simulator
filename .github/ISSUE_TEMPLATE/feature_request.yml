@@ -1,0 +1,48 @@
+name: Feature request
+description: Propose a new capability, optimization, or developer-experience improvement.
+title: "[feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please keep e8-simulator's reproducibility discipline in mind: a proposal should state how it will be tested and maintained.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Zone B pipeline / CLI
+        - Optional acceleration backend
+        - GPU / NPU operator work
+        - Lean formalization
+        - Book or documentation
+        - Developer tooling
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification and compatibility
+      description: How should this be tested? Does it affect Zone A, deterministic tables, or release gates?
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked existing issues and the roadmap in GOVERNANCE.md.
+        - label: I did not include credentials or local filesystem paths.

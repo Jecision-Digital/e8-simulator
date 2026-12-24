@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security policy
+    url: https://github.com/Jecision-Digital/e8-simulator/blob/main/SECURITY.md
+    about: Report security-sensitive issues privately instead of opening a public issue.
+  - name: Contributing guide
+    url: https://github.com/Jecision-Digital/e8-simulator/blob/main/CONTRIBUTING.md
+    about: Read the contribution, DCO, and AI-disclosure requirements first.
+  - name: Governance
+    url: https://github.com/Jecision-Digital/e8-simulator/blob/main/GOVERNANCE.md
+    about: Project roles, review, release, and support policy.

@@ -280,6 +280,8 @@ results/               Canonical tables.txt outputs and results/vtu 3D exports
 ## License and citation
 
 - **Code:** `MIT OR Apache-2.0` — see [`LICENSE-MIT`](LICENSE-MIT) and [`LICENSE-APACHE`](LICENSE-APACHE).
-- **Documentation, book manuscripts, and showcase figures:** `CC BY-NC-SA 4.0` — see [`LICENSE-DOCS`](LICENSE-DOCS).
+- **Documentation, book manuscripts, showcase figures, and numerical result tables/field-data exports:** `CC BY-NC-SA 4.0` — see [`LICENSE-DOCS`](LICENSE-DOCS).
+- **Trademarks and names:** see [`NOTICE`](NOTICE).
+- **Governance and AI collaboration:** see [`GOVERNANCE.md`](GOVERNANCE.md), [`AI_COLLABORATION.md`](AI_COLLABORATION.md), and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 - **Citation:** see [`CITATION.cff`](CITATION.cff).
 - **Contributing:** see [`CONTRIBUTING.md`](CONTRIBUTING.md). Contact: `dev@jecision.com`.

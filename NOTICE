@@ -1,0 +1,20 @@
+# NOTICE
+
+Copyright (c) 2026 Jecision Digital Co., Ltd. (銡策數位有限公司). All rights reserved.
+
+## Trademarks and brand identifiers
+
+The names "Jecision", "Jecision Digital", "銡策數位有限公司", and "e8-simulator", together with their associated logos and visual marks, are trademarks or trade names of Jecision Digital Co., Ltd. They are not licensed under the MIT License, the Apache License 2.0, Creative Commons licenses, or any other license in this repository.
+
+Use of these names or marks must not imply sponsorship, endorsement, certification, or official affiliation with Jecision Digital Co., Ltd. without prior written permission. Factual references to the project and nominative attribution remain permitted.
+
+## License map
+
+Unless a file states otherwise:
+
+- Source code is licensed under MIT OR Apache-2.0. See LICENSE-MIT and LICENSE-APACHE.
+- Documentation, book manuscripts, online editions, showcase figures, numerical result tables, and field-data exports are licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0). See LICENSE-DOCS.
+- Third-party components remain under their own licenses. This project does not relicense them.
+- AI research tools are not legal authors or copyright holders. See AI_COLLABORATION.md.
+
+This NOTICE does not replace the full license texts. Where this NOTICE and a license text conflict on the scope of a license, the applicable license text governs the copyrighted work.
