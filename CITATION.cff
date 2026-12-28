@@ -3,11 +3,13 @@ message: "If you use e8-simulator or its documentation, please cite this reposit
 type: software
 title: "e8-simulator: a zero-dependency Rust + Lean 4 computational laboratory for verified physics on icosahedral quasicrystals"
 version: "0.9.3"
-date-released: "2026-12-19"
+date-released: "2026-12-28"
+doi: "10.5281/zenodo.25708334"
 authors:
   - family-names: Chen
     given-names: Yen-Fu
     affiliation: "Jecision Digital Co., Ltd."
+    orcid: "https://orcid.org/0009-0007-5349-6846"
 license: "MIT OR Apache-2.0"
 repository-code: "https://github.com/Jecision-Digital/e8-simulator"
 url: "https://jecision-digital.github.io/e8-simulator/"

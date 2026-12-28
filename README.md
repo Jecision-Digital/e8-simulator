@@ -25,17 +25,19 @@ The cumulative experiment index holds **37 items** across the core geometry line
 
 ## Monographs and online editions
 
-**Release PDFs** (also attached to the GitHub `sim-v0.9.3` release and archived on Zenodo):
+**Release PDFs** (also attached to the GitHub `sim-v0.9.3` release; the monographs are archived in the companion Zenodo Book record):
 
 - [English monograph — 57 pages](https://github.com/Jecision-Digital/e8-simulator/releases/download/sim-v0.9.3/e8_monograph_en.pdf)
 - [中文專著 — 56 頁](https://github.com/Jecision-Digital/e8-simulator/releases/download/sim-v0.9.3/e8_monograph_zh.pdf)
+
+Zenodo Book record: [10.5281/zenodo.25707690](https://doi.org/10.5281/zenodo.25707690) (concept: [10.5281/zenodo.25707689](https://doi.org/10.5281/zenodo.25707689)).
 
 **Online editions:**
 
 - [English twelve-chapter full book (mdBook)](https://jecision-digital.github.io/e8-simulator/)
 - [中文完整書（mdBook）](https://jecision-digital.github.io/e8-simulator/zh/)
 
-Citation metadata is in [`CITATION.cff`](CITATION.cff); the Zenodo DOI will be added after the archived release is minted.
+Citation metadata is in [`CITATION.cff`](CITATION.cff). Zenodo records: [Software DOI 10.5281/zenodo.25708334](https://doi.org/10.5281/zenodo.25708334) · [Book DOI 10.5281/zenodo.25707690](https://doi.org/10.5281/zenodo.25707690).
 
 ## 2-minute Quickstart
 
@@ -284,6 +286,7 @@ results/               Canonical tables.txt outputs and results/vtu 3D exports
 - **Trademarks and names:** see [`NOTICE`](NOTICE).
 - **Governance and AI collaboration:** see [`GOVERNANCE.md`](GOVERNANCE.md), [`AI_COLLABORATION.md`](AI_COLLABORATION.md), and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 - **Citation:** see [`CITATION.cff`](CITATION.cff).
+- **Zenodo:** [Software DOI 10.5281/zenodo.25708334](https://doi.org/10.5281/zenodo.25708334) · [Book DOI 10.5281/zenodo.25707690](https://doi.org/10.5281/zenodo.25707690) — concept DOIs: [software 10.5281/zenodo.25708333](https://doi.org/10.5281/zenodo.25708333) · [book 10.5281/zenodo.25707689](https://doi.org/10.5281/zenodo.25707689).
 - **Contributing:** see [`CONTRIBUTING.md`](CONTRIBUTING.md). Contact: `dev@jecision.com`.
 
 ## Maintainer, support, and commercial inquiries
