@@ -285,3 +285,11 @@ results/               Canonical tables.txt outputs and results/vtu 3D exports
 - **Governance and AI collaboration:** see [`GOVERNANCE.md`](GOVERNANCE.md), [`AI_COLLABORATION.md`](AI_COLLABORATION.md), and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 - **Citation:** see [`CITATION.cff`](CITATION.cff).
 - **Contributing:** see [`CONTRIBUTING.md`](CONTRIBUTING.md). Contact: `dev@jecision.com`.
+
+## Maintainer, support, and commercial inquiries
+
+Maintained by [Jecision Digital Co., Ltd. (銡策數位有限公司)](https://jecision.com).
+
+- **Community support:** best-effort for reproducible bug reports and pull requests; there is no SLA.
+- **Commercial licensing and collaboration:** for commercial licensing of the monographs or visual assets beyond CC BY-NC-SA 4.0, custom Rust/Lean scientific computing, or research collaboration, visit [jecision.com](https://jecision.com) or contact [dev@jecision.com](mailto:dev@jecision.com).
+- **Scope:** the software and documentation are provided "AS IS", without warranties of any kind; this is a computational research tool, not engineering certification or a commercial warranty. See the license files for the full terms.
