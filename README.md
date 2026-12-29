@@ -3,7 +3,7 @@
 ![e8-simulator overview banner](docs/assets/showcase/hero_showcase_banner.png)
 
 ![release](https://img.shields.io/badge/release-sim--v0.9.3-blue)
-[![CI](https://github.com/Jecision-Digital/e8-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/Jecision-Digital/e8-simulator/actions/workflows/ci.yml)
+[![CI](https://github.com/Jecision-Digital/e8-simulator/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Jecision-Digital/e8-simulator/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](LICENSE-MIT)
 [![Docs](https://img.shields.io/badge/docs-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE-DOCS)
 ![Lean 4](https://img.shields.io/badge/Lean-4.36.0-9cf)
@@ -245,6 +245,8 @@ bash scripts/check_lean_anchors.sh                                              
 bash scripts/check_zone_a_zero_dep.sh --full                                            # 6/6 PASS
 python3 scripts/viz_vtu.py results/vtu/m2_hedgehog.vtu                                  # VTU stats smoke check
 ```
+
+CI runs the Linux verification path. The macOS Accelerate audit is available as a manually dispatched optional workflow at `.github/workflows/macos-accelerate.yml`; GitHub-hosted macOS runner capacity can delay it, so it is not part of the main CI badge.
 
 A merge is accepted only when all six gates pass. Zone A crates have zero external dependencies and start with `#![forbid(unsafe_code)]`; external accelerators are injected through Zone B traits, so no physics module needs a `#[cfg]` branch.
 

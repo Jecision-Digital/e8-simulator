@@ -75,23 +75,3 @@ jobs:
         run: |
           bash scripts/build_book.sh --strict
           bash scripts/build_book.sh --strict --en
-
-  macos-accelerate:
-    name: macOS / Accelerate
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: macos-latest
-    env:
-      VECLIB_MAXIMUM_THREADS: "1"
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy
-      - name: Clippy with Accelerate
-        run: cargo clippy --workspace --all-targets --features sim-search/accel-accelerate -- -D warnings
-      - name: Differential audit
-        run: cargo test --release -p sim-search --features accel-accelerate --test differential_audit
-      - name: Numerical audit locks
-        run: cargo test --release -p sim-search --features accel-accelerate --test numerical_audit_locks
-      - name: CLI tests
-        run: cargo test --release -p sim-cli

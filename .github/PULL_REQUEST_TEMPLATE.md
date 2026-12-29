@@ -20,7 +20,7 @@
 - [ ] bash scripts/check_zone_a_zero_dep.sh --delta HEAD~1 (or --full)
 - [ ] bash scripts/check_lean_anchors.sh (if Lean anchors changed)
 - [ ] Linux OpenBLAS differential/lock tests (if accel-openblas changed)
-- [ ] macOS Accelerate audit tests (if accel-accelerate changed)
+- [ ] macOS Accelerate audit tests (if accel-accelerate changed; optional `.github/workflows/macos-accelerate.yml` when runner capacity is available)
 
 ## Zone A and licensing
 
